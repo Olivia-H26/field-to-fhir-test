@@ -64,7 +64,7 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 1. Sign in as Abby Kowalski or Aaron Hale and open case 11.
 2. Scan the QR code with a phone camera, or select **Scan triage tag** in the dashboard and point the camera at it. In that same window you can also type MI-0107 and select **Look up**.
 
-**Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your calls."
+**Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your transports."
 
 ## Purpose
 
@@ -145,7 +145,7 @@ The full scenarios are in `synthetic-patient-cases.json` and every record is in 
 
 **Provenance:** The data includes US Core 6.1.0 Provenance for the clinical records, one Provenance per documentation activity, 52 in all.
 
-- **EMS (One per Transport):** The transport, field impressions and symptoms, and field measurements. The author is the EMT completing the ePCR, on behalf of the EMS agency. The transmitter is the EMS agency. Recorded at transfer of care.
+- **EMS (One per Transport):** The transport, field impressions and symptoms, and field measurements. The author is the EMS provider completing the ePCR, on behalf of the EMS agency. The transmitter is the EMS agency. Recorded at transfer of care.
 - **Hospital (One per Activity):** Arrival measurements, procedures, diagnoses, and the visit at discharge. The author is the hospital. Recorded when each was documented.
 
 Patients, practitioners, roles and organizations have no Provenance. FHIR R4 Provenance has no identifier, so the data loader finds an existing Provenance by its first target (`Provenance?target=`).
