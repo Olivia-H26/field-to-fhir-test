@@ -21779,6 +21779,1912 @@
       }
     },
     {
+      "fullUrl": "urn:uuid:e8d09035-23a1-50b2-81ec-d8af9351c9af",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (reported to EMS by the patient) - [F2F-01-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-01-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "urn:uuid:9a12f049-cfbe-57d3-8330-838b44461dd6",
+          "display": "Jordan Taylor"
+        },
+        "encounter": {
+          "reference": "urn:uuid:49d823ea-bdf5-5e92-90b1-26c5abf53b1a"
+        },
+        "recorder": {
+          "reference": "urn:uuid:045e47e9-b4be-51c2-b75f-b7f745ca1d02"
+        },
+        "asserter": {
+          "reference": "urn:uuid:9a12f049-cfbe-57d3-8330-838b44461dd6",
+          "display": "Jordan Taylor"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-01-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:099aa11c-ab3a-5525-a2d2-7c99c5418e1e",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-01-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-01-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:9a12f049-cfbe-57d3-8330-838b44461dd6",
+          "display": "Jordan Taylor"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:9a12f049-cfbe-57d3-8330-838b44461dd6",
+          "display": "Jordan Taylor"
+        },
+        "encounter": {
+          "reference": "urn:uuid:49d823ea-bdf5-5e92-90b1-26c5abf53b1a"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-01-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7c141e34-10ad-5390-8d85-9828bcff72e5",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (reported to EMS by the patient) - [F2F-02-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-02-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "urn:uuid:5bed1a71-bb7e-5987-a996-417aaa84a870",
+          "display": "Morgan Lee"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3739abc8-078c-537f-a111-7ae1a2fd0a03"
+        },
+        "recorder": {
+          "reference": "urn:uuid:451ed7af-943d-5e59-a8ec-0d46f42e9ef3"
+        },
+        "asserter": {
+          "reference": "urn:uuid:5bed1a71-bb7e-5987-a996-417aaa84a870",
+          "display": "Morgan Lee"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-02-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f2a2d76b-f4d0-5f94-83d7-65e3c0ab6195",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-02-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-02-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:5bed1a71-bb7e-5987-a996-417aaa84a870",
+          "display": "Morgan Lee"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:5bed1a71-bb7e-5987-a996-417aaa84a870",
+          "display": "Morgan Lee"
+        },
+        "encounter": {
+          "reference": "urn:uuid:3739abc8-078c-537f-a111-7ae1a2fd0a03"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-02-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:44a1915f-337e-554e-9fdb-c2e380419cdc",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Sulfa antibiotics (sulfamethoxazole) (reported to EMS by the patient) - [F2F-03-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-03-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "10180",
+              "display": "sulfamethoxazole"
+            }
+          ],
+          "text": "Sulfa antibiotics (sulfamethoxazole)"
+        },
+        "patient": {
+          "reference": "urn:uuid:77d4fb7d-922b-53a0-a15e-3c77c5b1ec4b",
+          "display": "Casey Rivera"
+        },
+        "encounter": {
+          "reference": "urn:uuid:76fa1ef5-2173-5c8d-b51c-52b9f15c2c6d"
+        },
+        "recorder": {
+          "reference": "urn:uuid:e0508e3e-f44d-5824-820f-24f3a33d4c49"
+        },
+        "asserter": {
+          "reference": "urn:uuid:77d4fb7d-922b-53a0-a15e-3c77c5b1ec4b",
+          "display": "Casey Rivera"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "271807003",
+                    "display": "Eruption"
+                  }
+                ],
+                "text": "Rash"
+              }
+            ],
+            "severity": "mild"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-03-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a9b6f18d-fa87-5075-96fe-8a92c79ed699",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-03-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-03-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:77d4fb7d-922b-53a0-a15e-3c77c5b1ec4b",
+          "display": "Casey Rivera"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:77d4fb7d-922b-53a0-a15e-3c77c5b1ec4b",
+          "display": "Casey Rivera"
+        },
+        "encounter": {
+          "reference": "urn:uuid:76fa1ef5-2173-5c8d-b51c-52b9f15c2c6d"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-03-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7fcabe09-c3e0-55ab-8cb3-e389e776d62c",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - IV contrast (iodinated contrast media) (reported to EMS by the patient) - [F2F-04-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-04-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "426722004",
+              "display": "Iodinated contrast media"
+            }
+          ],
+          "text": "IV contrast (iodinated contrast media)"
+        },
+        "patient": {
+          "reference": "urn:uuid:5526bf7d-b206-52e7-9d22-1e65ac2b758f",
+          "display": "Avery Brooks"
+        },
+        "encounter": {
+          "reference": "urn:uuid:aa7c288f-56d2-538e-a596-78420f5f51e5"
+        },
+        "recorder": {
+          "reference": "urn:uuid:3fdfd008-24bc-5c90-81d7-c828002c07a4"
+        },
+        "asserter": {
+          "reference": "urn:uuid:5526bf7d-b206-52e7-9d22-1e65ac2b758f",
+          "display": "Avery Brooks"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "39579001",
+                    "display": "Anaphylaxis"
+                  }
+                ],
+                "text": "Anaphylaxis"
+              }
+            ],
+            "severity": "severe"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-04-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0c2e35fb-053a-53d4-9afb-2b84e45ea8db",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-04-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-04-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:5526bf7d-b206-52e7-9d22-1e65ac2b758f",
+          "display": "Avery Brooks"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:5526bf7d-b206-52e7-9d22-1e65ac2b758f",
+          "display": "Avery Brooks"
+        },
+        "encounter": {
+          "reference": "urn:uuid:aa7c288f-56d2-538e-a596-78420f5f51e5"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-04-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:87ab7db9-dd85-5571-ab35-410d902e5c86",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (reported to EMS by the patient) - [F2F-05-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-05-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        },
+        "encounter": {
+          "reference": "urn:uuid:079b504d-c6eb-586f-ba46-d5380dc8f573"
+        },
+        "recorder": {
+          "reference": "urn:uuid:451ed7af-943d-5e59-a8ec-0d46f42e9ef3"
+        },
+        "asserter": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-05-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:53fd8e75-25cf-59d7-b7e9-e403ef2a8676",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Insulin glargine pen, home medication (reported to EMS by the patient) - [F2F-05-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-05-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "847230",
+              "display": "3 ML insulin glargine 100 UNT/ML Pen Injector"
+            }
+          ],
+          "text": "Insulin glargine pen"
+        },
+        "subject": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        },
+        "encounter": {
+          "reference": "urn:uuid:079b504d-c6eb-586f-ba46-d5380dc8f573"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "46635009",
+                "display": "Type 1 diabetes mellitus"
+              }
+            ],
+            "text": "Type 1 diabetes mellitus"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "35 units subcutaneously once daily in the morning",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d",
+                "when": [
+                  "MORN"
+                ]
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 35,
+                  "unit": "U",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "U"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-05-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5e480d37-22a8-5d46-b6ed-14027ff8ef34",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Humalog KwikPen (insulin lispro), home medication (reported to EMS by the patient) - [F2F-05-EMS-MED2] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-05-EMS-MED2"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1652640",
+              "display": "3 ML insulin lispro 100 UNT/ML Pen Injector [Humalog]"
+            }
+          ],
+          "text": "Humalog KwikPen (insulin lispro)"
+        },
+        "subject": {
+          "reference": "urn:uuid:9d17c253-4aa0-567f-be1a-cdbc8955344a",
+          "display": "Riley Parker"
+        },
+        "encounter": {
+          "reference": "urn:uuid:079b504d-c6eb-586f-ba46-d5380dc8f573"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "46635009",
+                "display": "Type 1 diabetes mellitus"
+              }
+            ],
+            "text": "Type 1 diabetes mellitus"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "Subcutaneously with meals by KwikPen per the patient's prescribed correction scale: 0 units for blood glucose 70 to 150 mg/dL, then 2 units for every 50 mg/dL above 150 mg/dL. The KwikPen delivers a maximum of 60 units per injection.",
+            "timing": {
+              "repeat": {
+                "when": [
+                  "C"
+                ]
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "34206005",
+                  "display": "Subcutaneous route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://terminology.hl7.org/CodeSystem/dose-rate-type",
+                      "code": "calculated",
+                      "display": "Calculated"
+                    }
+                  ]
+                },
+                "doseRange": {
+                  "low": {
+                    "value": 0,
+                    "unit": "U",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "U"
+                  }
+                }
+              }
+            ],
+            "maxDosePerAdministration": {
+              "value": 60,
+              "unit": "U",
+              "system": "http://unitsofmeasure.org",
+              "code": "U"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-05-EMS-MED2"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ccabf86e-12a6-5c7a-ada9-da0d161d7299",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Bee sting (bee venom) (reported to EMS by the patient) - [F2F-06-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-06-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "environment"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "288328004",
+              "display": "Bee venom"
+            }
+          ],
+          "text": "Bee sting (bee venom)"
+        },
+        "patient": {
+          "reference": "urn:uuid:601f83a8-5c1f-5108-aafd-5a3579619ef5",
+          "display": "Cameron Davis"
+        },
+        "encounter": {
+          "reference": "urn:uuid:06e96ba4-59fe-5b89-8256-c7f0e33fad49"
+        },
+        "recorder": {
+          "reference": "urn:uuid:a2c1112c-fe13-5be6-8f26-f79243c7361b"
+        },
+        "asserter": {
+          "reference": "urn:uuid:601f83a8-5c1f-5108-aafd-5a3579619ef5",
+          "display": "Cameron Davis"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "39579001",
+                    "display": "Anaphylaxis"
+                  }
+                ],
+                "text": "Anaphylaxis"
+              }
+            ],
+            "severity": "severe"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-06-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3459c31c-377a-5e7b-857d-6b408711ad8d",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Epinephrine auto-injector 0.3 mg, home medication (reported to EMS by the patient) - [F2F-06-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-06-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:601f83a8-5c1f-5108-aafd-5a3579619ef5",
+          "display": "Cameron Davis"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1870207",
+              "display": "NDA019430 0.3 ML epinephrine 1 MG/ML Auto-Injector"
+            }
+          ],
+          "text": "Epinephrine auto-injector 0.3 mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:601f83a8-5c1f-5108-aafd-5a3579619ef5",
+          "display": "Cameron Davis"
+        },
+        "encounter": {
+          "reference": "urn:uuid:06e96ba4-59fe-5b89-8256-c7f0e33fad49"
+        },
+        "dosageInstruction": [
+          {
+            "text": "0.3 mg intramuscular injection as needed for anaphylaxis",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "78421000",
+                  "display": "Intramuscular route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.3,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-06-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8533c7aa-dd78-5929-9959-21c4757e9af8",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Peanut (reported to EMS by the patient) - [F2F-07-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-07-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "food"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "762952008",
+              "display": "Peanut"
+            }
+          ],
+          "text": "Peanut"
+        },
+        "patient": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:8701e05a-4834-50aa-92a4-e427f0efbcff"
+        },
+        "recorder": {
+          "reference": "urn:uuid:a6d28594-7c07-57e0-a2bf-d575ce47b16b"
+        },
+        "asserter": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "39579001",
+                    "display": "Anaphylaxis"
+                  }
+                ],
+                "text": "Anaphylaxis"
+              }
+            ],
+            "severity": "severe"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-07-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4632922c-da13-5fb9-9e98-11d198dffe8d",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Albuterol inhaler, home medication (reported to EMS by the patient) - [F2F-07-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-07-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "2123072",
+              "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler"
+            }
+          ],
+          "text": "Albuterol inhaler"
+        },
+        "subject": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:8701e05a-4834-50aa-92a4-e427f0efbcff"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "195967001",
+                "display": "Asthma"
+              }
+            ],
+            "text": "Asthma"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "2 puffs by inhalation every 4 to 6 hours as needed for wheezing",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 4,
+                "periodMax": 6,
+                "periodUnit": "h"
+              }
+            },
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "447694001",
+                  "display": "Respiratory tract route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "puff",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "{puff}"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-07-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:72ff6ac2-a5ed-54f9-afb1-21c9a7ab8c2d",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Epinephrine auto-injector 0.3 mg, home medication (reported to EMS by the patient) - [F2F-07-EMS-MED2] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-07-EMS-MED2"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1870207",
+              "display": "NDA019430 0.3 ML epinephrine 1 MG/ML Auto-Injector"
+            }
+          ],
+          "text": "Epinephrine auto-injector 0.3 mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:5e086045-227d-5617-93d5-7832f2f7bf7e",
+          "display": "Taylor Morgan"
+        },
+        "encounter": {
+          "reference": "urn:uuid:8701e05a-4834-50aa-92a4-e427f0efbcff"
+        },
+        "dosageInstruction": [
+          {
+            "text": "0.3 mg intramuscular injection as needed for anaphylaxis",
+            "asNeededBoolean": true,
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "78421000",
+                  "display": "Intramuscular route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.3,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-07-EMS-MED2"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9208c5c4-3b27-5aa0-bbf0-6d63c174ff9b",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (reported to EMS by the patient) - [F2F-08-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-08-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "urn:uuid:8222ff65-6fd3-5b9c-9093-ddc5a7d82a75",
+          "display": "Alex Johnson"
+        },
+        "encounter": {
+          "reference": "urn:uuid:07e81482-1900-5e3f-807f-3b2920c38c55"
+        },
+        "recorder": {
+          "reference": "urn:uuid:3fdfd008-24bc-5c90-81d7-c828002c07a4"
+        },
+        "asserter": {
+          "reference": "urn:uuid:8222ff65-6fd3-5b9c-9093-ddc5a7d82a75",
+          "display": "Alex Johnson"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-08-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:143887a1-166e-5b64-ba04-9dbcd534144a",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-08-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-08-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:8222ff65-6fd3-5b9c-9093-ddc5a7d82a75",
+          "display": "Alex Johnson"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:8222ff65-6fd3-5b9c-9093-ddc5a7d82a75",
+          "display": "Alex Johnson"
+        },
+        "encounter": {
+          "reference": "urn:uuid:07e81482-1900-5e3f-807f-3b2920c38c55"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-08-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:041d3f59-c356-5313-93c9-3599c7d50432",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Penicillin (reported to EMS by the patient) - [F2F-09-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-09-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed",
+              "display": "Unconfirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "7980",
+              "display": "penicillin G"
+            }
+          ],
+          "text": "Penicillin"
+        },
+        "patient": {
+          "reference": "urn:uuid:a065b30b-f585-5699-a9f1-b9ce40d17847",
+          "display": "Jamie Wilson"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f22220be-651c-5e76-bfa8-075d6e7f320e"
+        },
+        "recorder": {
+          "reference": "urn:uuid:045e47e9-b4be-51c2-b75f-b7f745ca1d02"
+        },
+        "asserter": {
+          "reference": "urn:uuid:a065b30b-f585-5699-a9f1-b9ce40d17847",
+          "display": "Jamie Wilson"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "126485001",
+                    "display": "Urticaria"
+                  }
+                ],
+                "text": "Hives"
+              }
+            ],
+            "severity": "moderate"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-09-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:527bd70f-6e4d-5888-8cf9-c1fc07717746",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - No known medications (reported to EMS by the patient) - [F2F-09-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-09-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:a065b30b-f585-5699-a9f1-b9ce40d17847",
+          "display": "Jamie Wilson"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "787481004",
+              "display": "No known medications"
+            }
+          ],
+          "text": "No known medications"
+        },
+        "subject": {
+          "reference": "urn:uuid:a065b30b-f585-5699-a9f1-b9ce40d17847",
+          "display": "Jamie Wilson"
+        },
+        "encounter": {
+          "reference": "urn:uuid:f22220be-651c-5e76-bfa8-075d6e7f320e"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-09-EMS-MED1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7b096294-4114-5104-871d-3c8367901d18",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (reported to EMS by the patient) - [F2F-10-EMS-ALG1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-10-EMS-ALG1"
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "716186003",
+              "display": "No known allergy"
+            }
+          ],
+          "text": "No known allergies"
+        },
+        "patient": {
+          "reference": "urn:uuid:03180c16-97a7-5140-b63e-fe9dd4be3b0a",
+          "display": "Quinn Harris"
+        },
+        "encounter": {
+          "reference": "urn:uuid:98e5cadd-8a11-50b6-9b17-8f3c48da01ea"
+        },
+        "recorder": {
+          "reference": "urn:uuid:e0508e3e-f44d-5824-820f-24f3a33d4c49"
+        },
+        "asserter": {
+          "reference": "urn:uuid:03180c16-97a7-5140-b63e-fe9dd4be3b0a",
+          "display": "Quinn Harris"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-10-EMS-ALG1"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ff0ed2bf-e49a-58e3-9081-443086015ef4",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|6.1.0"
+          ],
+          "tag": [
+            {
+              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
+              "code": "synthetic",
+              "display": "Synthetic demonstration data"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Glipizide 5 mg tablet, home medication (reported to EMS by the patient) - [F2F-10-EMS-MED1] (synthetic)</div>"
+        },
+        "identifier": [
+          {
+            "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+            "value": "F2F-10-EMS-MED1"
+          }
+        ],
+        "status": "active",
+        "intent": "plan",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+                "code": "community",
+                "display": "Community"
+              }
+            ]
+          }
+        ],
+        "reportedReference": {
+          "reference": "urn:uuid:03180c16-97a7-5140-b63e-fe9dd4be3b0a",
+          "display": "Quinn Harris"
+        },
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "310490",
+              "display": "glipizide 5 MG Oral Tablet"
+            }
+          ],
+          "text": "Glipizide 5 mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:03180c16-97a7-5140-b63e-fe9dd4be3b0a",
+          "display": "Quinn Harris"
+        },
+        "encounter": {
+          "reference": "urn:uuid:98e5cadd-8a11-50b6-9b17-8f3c48da01ea"
+        },
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "44054006",
+                "display": "Type 2 diabetes mellitus"
+              }
+            ],
+            "text": "Type 2 diabetes mellitus"
+          }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "5 mg by mouth once daily before breakfast",
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d",
+                "when": [
+                  "ACM"
+                ]
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 5,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest",
+        "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-10-EMS-MED1"
+      }
+    },
+    {
       "fullUrl": "urn:uuid:7dbfa609-5355-5458-a25b-4e5d67e389fa",
       "resource": {
         "resourceType": "Provenance",
@@ -21834,6 +23740,12 @@
           },
           {
             "reference": "urn:uuid:3693b8e4-75ac-5b78-9726-f04a2f68600c"
+          },
+          {
+            "reference": "urn:uuid:e8d09035-23a1-50b2-81ec-d8af9351c9af"
+          },
+          {
+            "reference": "urn:uuid:099aa11c-ab3a-5525-a2d2-7c99c5418e1e"
           }
         ],
         "occurredPeriod": {
@@ -22153,6 +24065,12 @@
           },
           {
             "reference": "urn:uuid:4a9643fa-91c5-5a0c-8867-1d9bde75a0dc"
+          },
+          {
+            "reference": "urn:uuid:7c141e34-10ad-5390-8d85-9828bcff72e5"
+          },
+          {
+            "reference": "urn:uuid:f2a2d76b-f4d0-5f94-83d7-65e3c0ab6195"
           }
         ],
         "occurredPeriod": {
@@ -22414,6 +24332,12 @@
           },
           {
             "reference": "urn:uuid:22fc7c10-ad22-59b9-9650-53d5cf27bb7e"
+          },
+          {
+            "reference": "urn:uuid:44a1915f-337e-554e-9fdb-c2e380419cdc"
+          },
+          {
+            "reference": "urn:uuid:a9b6f18d-fa87-5075-96fe-8a92c79ed699"
           }
         ],
         "occurredPeriod": {
@@ -22788,6 +24712,12 @@
           },
           {
             "reference": "urn:uuid:9dd9daf5-7625-51ef-a6ad-3bbccecab28f"
+          },
+          {
+            "reference": "urn:uuid:7fcabe09-c3e0-55ab-8cb3-e389e776d62c"
+          },
+          {
+            "reference": "urn:uuid:0c2e35fb-053a-53d4-9afb-2b84e45ea8db"
           }
         ],
         "occurredPeriod": {
@@ -23104,6 +25034,15 @@
           },
           {
             "reference": "urn:uuid:352b9f43-6710-5f60-af54-8d8261896020"
+          },
+          {
+            "reference": "urn:uuid:87ab7db9-dd85-5571-ab35-410d902e5c86"
+          },
+          {
+            "reference": "urn:uuid:53fd8e75-25cf-59d7-b7e9-e403ef2a8676"
+          },
+          {
+            "reference": "urn:uuid:5e480d37-22a8-5d46-b6ed-14027ff8ef34"
           }
         ],
         "occurredPeriod": {
@@ -23362,6 +25301,12 @@
           },
           {
             "reference": "urn:uuid:fcc5d094-8b8a-5ed1-9a53-d1f65ca1741e"
+          },
+          {
+            "reference": "urn:uuid:ccabf86e-12a6-5c7a-ada9-da0d161d7299"
+          },
+          {
+            "reference": "urn:uuid:3459c31c-377a-5e7b-857d-6b408711ad8d"
           }
         ],
         "occurredPeriod": {
@@ -23660,6 +25605,15 @@
           },
           {
             "reference": "urn:uuid:def6e657-6c2d-505a-ac81-aab798fdc9b1"
+          },
+          {
+            "reference": "urn:uuid:8533c7aa-dd78-5929-9959-21c4757e9af8"
+          },
+          {
+            "reference": "urn:uuid:4632922c-da13-5fb9-9e98-11d198dffe8d"
+          },
+          {
+            "reference": "urn:uuid:72ff6ac2-a5ed-54f9-afb1-21c9a7ab8c2d"
           }
         ],
         "occurredPeriod": {
@@ -23924,6 +25878,12 @@
           },
           {
             "reference": "urn:uuid:7da65fc0-5847-582c-98aa-14d8e9da41f0"
+          },
+          {
+            "reference": "urn:uuid:9208c5c4-3b27-5aa0-bbf0-6d63c174ff9b"
+          },
+          {
+            "reference": "urn:uuid:143887a1-166e-5b64-ba04-9dbcd534144a"
           }
         ],
         "occurredPeriod": {
@@ -24295,6 +26255,12 @@
           },
           {
             "reference": "urn:uuid:1358d4b4-aa11-5d6a-8578-2e435480d1a4"
+          },
+          {
+            "reference": "urn:uuid:041d3f59-c356-5313-93c9-3599c7d50432"
+          },
+          {
+            "reference": "urn:uuid:527bd70f-6e4d-5888-8cf9-c1fc07717746"
           }
         ],
         "occurredPeriod": {
@@ -24562,6 +26528,12 @@
           },
           {
             "reference": "urn:uuid:8137dafd-839f-5893-9891-73a499823041"
+          },
+          {
+            "reference": "urn:uuid:7b096294-4114-5104-871d-3c8367901d18"
+          },
+          {
+            "reference": "urn:uuid:ff0ed2bf-e49a-58e3-9081-443086015ef4"
           }
         ],
         "occurredPeriod": {

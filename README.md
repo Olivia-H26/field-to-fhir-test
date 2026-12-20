@@ -145,10 +145,12 @@ The full scenarios are in `synthetic-patient-cases.json` and every record is in 
 
 **Provenance:** The data includes US Core 6.1.0 Provenance for the clinical records, one Provenance per documentation activity, 52 in all.
 
-- **EMS (One per Transport):** The transport, field impressions and symptoms, and field measurements. The author is the EMS provider completing the ePCR, on behalf of the EMS agency. The transmitter is the EMS agency. Recorded at transfer of care.
+- **EMS (One per Transport):** The transport, field impressions and symptoms, field measurements, and the allergies and home medications the patient reported. The author is the EMS provider completing the ePCR, on behalf of the EMS agency. The transmitter is the EMS agency. Recorded at transfer of care.
 - **Hospital (One per Activity):** Arrival measurements, procedures, diagnoses, and the visit at discharge. The author is the hospital. Recorded when each was documented.
 
 Patients, practitioners, roles and organizations have no Provenance. FHIR R4 Provenance has no identifier, so the data loader finds an existing Provenance by its first target (`Provenance?target=`).
+
+**Allergies and Home Medications:** On every transport except case 11, the EMS provider documents allergies and home medications (US Core AllergyIntolerance and MedicationRequest). Each record points to the EMS transport and is covered by that transport's EMS Provenance, and records of what the patient reported name the patient as the source (`AllergyIntolerance.asserter` and `MedicationRequest.reportedReference`). The verification status of each reported allergy is the EMS provider's judgment: confirmed for cases 04, 06 and 07 and unconfirmed for cases 03 and 09. A patient who reports no allergies has a No known allergy record (SNOMED CT 716186003, `verificationStatus = confirmed`). Reported home medications use `intent = plan`, as US Core 6.1.0 specifies for reported medications, and no prescriber is recorded because the prescriber is not known. A patient who reports no home medications has a No known medications record (SNOMED CT 787481004). The case 11 patient is unresponsive and cannot be asked, so case 11 has no allergy or medication records. A missing record does not mean the patient has no known allergies or takes no medications.
 
 **Unidentified Patients (Mass Casualty Incident):** When a patient is unresponsive with no ID and cannot be identified, the record uses a temporary alias name (FHIR `name.use = temp`) instead of "John Doe," and gender is recorded as unknown rather than assumed.
 
@@ -184,7 +186,7 @@ Data loader door
 openid fhirUser
 user/Organization.crus user/Practitioner.crus user/PractitionerRole.crus user/Patient.crus
 user/Encounter.crus user/Condition.crus user/Observation.crus user/Procedure.crus
-user/Provenance.crus
+user/AllergyIntolerance.crus user/MedicationRequest.crus user/Provenance.crus
 ```
 
 - `openid` and `fhirUser` tell the app who signed in, as a FHIR Practitioner.

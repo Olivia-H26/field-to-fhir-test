@@ -18,7 +18,13 @@
       "hospitalCourse": "Emergent cardiac catheterization: coronary angiography (low osmolar contrast) showed occlusion of the LAD due to atherosclerotic coronary artery disease; percutaneous coronary intervention with one drug-eluting stent to the LAD. Inpatient cardiology care.",
       "discharge": "Discharged home with cardiology follow-up.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected myocardial infarction (STEMI pattern on 12-lead ECG)\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected myocardial infarction (STEMI pattern on 12-lead ECG)\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-02",
@@ -34,7 +40,13 @@
       "hospitalCourse": "Chest imaging showed right lower lobe consolidation; sputum culture grew Streptococcus pneumoniae. Hypoxemia treated with supplemental oxygen; IV antibiotics.",
       "discharge": "Discharged home on oral antibiotics with follow-up.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected lower respiratory infection\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected lower respiratory infection\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-03",
@@ -50,7 +62,13 @@
       "hospitalCourse": "CT/CTA showed left MCA thrombosis. NIH Stroke Scale total score 8. Right hemiparesis (right-hand dominant), aphasia and right facial weakness. IV alteplase given in this hospital's emergency department through a peripheral vein. Inpatient neurologic management.",
       "discharge": "Discharged to an inpatient rehabilitation facility.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected acute stroke\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected acute stroke\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "Sulfa antibiotics (sulfamethoxazole): rash, mild"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-04",
@@ -66,7 +84,13 @@
       "hospitalCourse": "Radiographs confirmed a displaced intertrochanteric fracture of the right femur. Closed reduction of the fracture, then percutaneous internal fixation with an intramedullary (cephalomedullary) nail.",
       "discharge": "Discharged to a skilled nursing facility for rehabilitation therapy, with orthopedic follow-up.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected hip fracture\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected hip fracture\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "IV contrast (iodinated contrast media): anaphylaxis, severe"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-05",
@@ -82,7 +106,14 @@
       "hospitalCourse": "Glucose stabilized; insulin regimen and meal timing reviewed; observed for recurrence.",
       "discharge": "Discharged home after glucose stabilized, with diabetes education.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Symptomatic hypoglycemia\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Symptomatic hypoglycemia\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "Insulin glargine pen: 35 units subcutaneously once daily in the morning",
+        "Humalog KwikPen (insulin lispro): subcutaneously with meals per correction scale"
+      ]
     },
     {
       "id": "F2F-06",
@@ -98,7 +129,13 @@
       "hospitalCourse": "CT confirmed acute appendicitis with localized peritonitis; no perforation, no gangrene. Laparoscopic appendectomy.",
       "discharge": "Discharged home after postoperative recovery with surgical follow-up.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected appendicitis\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected appendicitis\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "Bee sting (bee venom): anaphylaxis, severe"
+      ],
+      "emsHomeMedicationsReported": [
+        "Epinephrine auto-injector 0.3 mg"
+      ]
     },
     {
       "id": "F2F-07",
@@ -114,7 +151,14 @@
       "hospitalCourse": "Bronchodilators and systemic corticosteroids; monitored until respiratory status improved. Asthma classified as moderate persistent.",
       "discharge": "Discharged home with inhaler plan and follow-up.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Acute asthma exacerbation\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Acute asthma exacerbation\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "Peanut: anaphylaxis, severe"
+      ],
+      "emsHomeMedicationsReported": [
+        "Albuterol inhaler",
+        "Epinephrine auto-injector 0.3 mg"
+      ]
     },
     {
       "id": "F2F-08",
@@ -137,7 +181,13 @@
         "text": "Alcohol intoxication",
         "sensitivity": "ETH",
         "sensitivityDisplay": "substance abuse information sensitivity"
-      }
+      },
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-09",
@@ -153,7 +203,13 @@
       "hospitalCourse": "Blood and urine cultures grew Escherichia coli; source urinary tract infection. Acute metabolic encephalopathy as sepsis-related organ dysfunction; no septic shock. IV antibiotics and fluids.",
       "discharge": "Discharged to a skilled nursing facility for continued IV antibiotics and rehabilitation.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected sepsis\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected sepsis\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "Penicillin: hives, moderate"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ]
     },
     {
       "id": "F2F-10",
@@ -169,7 +225,13 @@
       "hospitalCourse": "Serum glucose 41 mg/dL on arrival; deficits resolved fully after IV dextrose (level 3 hypoglycemia: altered status requiring assistance). Adverse effect of glipizide taken as prescribed. Long-term oral hypoglycemic use. Stroke alert cancelled.",
       "discharge": "Discharged home after glucose stabilized, with diabetes medication review.",
       "emsImpressionPromptedVisit": true,
-      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected acute stroke\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition."
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected acute stroke\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "Glipizide 5 mg tablet"
+      ]
     },
     {
       "id": "F2F-11",
@@ -197,7 +259,8 @@
         "family": "Marsh",
         "gender": "female",
         "dob": "1990-04-03"
-      }
+      },
+      "emsAllergiesAndMedications": "Not obtained: the patient is unresponsive and cannot be asked."
     }
   ]
 }
