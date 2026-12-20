@@ -239,7 +239,7 @@ The EMS provider door accepts only two sign in servers. One is the sandbox. The 
 - When something cannot be loaded, the dashboard says what failed instead of showing a blank page.
 - When a transport has no allergy or home medication record, the dashboard says so and that this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
 - In a scanned patient summary, a section with no entries shows its IPS empty reason. An expired QR code, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
-- A patient's summary is shown only on the transport whose patient matches its name and birth date. If none or more than one of the provider's transports match, the dashboard shows nothing and asks the provider to confirm who the patient is.
+- A patient's summary is shown only on the transport whose patient matches its name and birth date. If none or more than one of the provider's transports match, the dashboard shows nothing and asks the provider to confirm who the patient is. If another patient's transport is open, the dashboard asks before opening the matching transport.
 
 ## Development
 

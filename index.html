@@ -814,16 +814,29 @@ async function fetchShl(payload, passcode) {
       return;
     }
     const row = matches[0];
-    if (row.button.hidden) setHospital(null);
-    await openRow(row);
-    if (!currentCase || currentCase.p !== row.p || !$("ptsummary")) return;
-    showIps(ips);
-    $("ptpanel").hidden = false;
-    $("ptpanel").scrollIntoView({ behavior: "smooth", block: "start" });
-    ptMessage(nameOf(row.p) + ": patient QR code opened on the matching transport (name and birth date).");
+    if (currentCase && currentCase.p && currentCase.p.id !== row.p.id) {
+      const openName = nameOf(currentCase.p);
+      ptMessage("");
+      $("qrpass").innerHTML = `<div class="ptform"><span>This QR code is for <b>${esc(nameOf(row.p))}</b>, not <b>${esc(openName)}</b>, whose transport is open. Confirm who the patient is.</span>
+        <button id="ptswitch" type="button">Open ${esc(nameOf(row.p))}'s transport</button><button id="ptcancel" type="button">Cancel</button></div>`;
+      $("ptswitch").addEventListener("click", () => { $("qrpass").innerHTML = ""; showMatched(row, ips); });
+      $("ptcancel").addEventListener("click", () => { $("qrpass").innerHTML = ""; ptMessage("Cancelled. " + openName + "'s transport is still open, and the QR code summary was not shown.", true); });
+      return;
+    }
+    await showMatched(row, ips);
   } catch (e) {
     ptMessage("Could not open the patient's QR code: " + e.message + ".", true);
   }
+}
+
+async function showMatched(row, ips) {
+  if (row.button.hidden) setHospital(null);
+  if (!currentCase || currentCase.p.id !== row.p.id || !$("ptsummary")) await openRow(row);
+  if (!currentCase || currentCase.p.id !== row.p.id || !$("ptsummary")) return;
+  showIps(ips);
+  $("ptpanel").hidden = false;
+  $("ptpanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  ptMessage(nameOf(row.p) + ": patient QR code opened on the matching transport (name and birth date).");
 }
 
 function showIps(bundle) {
