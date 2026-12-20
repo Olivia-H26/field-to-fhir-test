@@ -113,7 +113,11 @@
       "emsHomeMedicationsReported": [
         "Insulin glargine pen: 35 units subcutaneously once daily in the morning",
         "Humalog KwikPen (insulin lispro): subcutaneously with meals per correction scale"
-      ]
+      ],
+      "knownConditions": [
+        "Type 1 diabetes mellitus"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode"
     },
     {
       "id": "F2F-06",
@@ -158,7 +162,11 @@
       "emsHomeMedicationsReported": [
         "Albuterol inhaler",
         "Epinephrine auto-injector 0.3 mg"
-      ]
+      ],
+      "knownConditions": [
+        "Asthma"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): passcode required, chosen by the patient"
     },
     {
       "id": "F2F-08",
@@ -231,7 +239,11 @@
       ],
       "emsHomeMedicationsReported": [
         "Glipizide 5 mg tablet"
-      ]
+      ],
+      "knownConditions": [
+        "Type 2 diabetes mellitus"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode"
     },
     {
       "id": "F2F-11",

@@ -6,8 +6,9 @@ Field to FHIR shows EMS providers what happened to the patients they transported
 
 - **App:** https://olivia-h26.github.io/field-to-fhir/launch.html
 - **Data Loader:** https://olivia-h26.github.io/field-to-fhir/admin-load.html
+- **Patient Page:** https://olivia-h26.github.io/field-to-fhir/patient-qr.html
 
-**Standards Used:** HL7 FHIR R4 (4.0.1), HL7 US Core 6.1.0, HL7 SMART App Launch 2.2.0
+**Standards Used:** HL7 FHIR R4 (4.0.1), HL7 US Core 6.1.0, HL7 SMART App Launch 2.2.0, HL7 International Patient Summary (IPS) 2.0.1, HL7 SMART Health Cards and Links IG 1.0.0
 
 ## Launch Instructions
 
@@ -66,16 +67,28 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 
 **Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your transports."
 
-**Step 5: Share and Scan a Patient QR Code**
+**Step 5: Make a Patient QR Code**
 
-Cases 05, 07 and 10 have the patient's own health summary. The patient page plays the patient's health app.
+Cases 05, 07 and 10 have the patient's own health summary. The patient page plays the patient's health app. It needs no sign in.
 
-1. In another browser tab, open https://olivia-h26.github.io/field-to-fhir/patient-qr.html.
-2. Choose **Taylor Morgan (F2F-07)**, choose a passcode, and select **Show my QR code**. Then select **Save QR image**.
-3. In the dashboard, signed in as Abel Castillo or Ada Natarajan, select **Scan QR code**, then **Take or choose photo of QR code** and choose the saved image. A camera can also scan the QR code from another screen.
-4. Enter the passcode.
+1. Open https://olivia-h26.github.io/field-to-fhir/patient-qr.html.
+2. Under **I am**, choose **Taylor Morgan (F2F-07)**. Her problems, allergies and medications appear.
+3. Choose a passcode of at least 4 characters and remember it. Only case 07 asks for one.
+4. Select **Show my QR code**. The page checks the summary with the HL7 FHIR Validator first, which can take a minute.
+5. Select **Save QR image**.
 
-**Success Looks Like:** The dashboard opens Taylor Morgan's transport, the one whose patient matches the summary's name and birth date. Under **Allergies and home medications (documented by EMS)**, a panel labeled "Patient-provided summary. Confirm it with the patient." shows asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector. Cases 05 and 10 work the same way without a passcode. Signed in as an EMS provider who did not transport the patient, the dashboard says the summary does not match any of their transports and does not show it.
+**Success Looks Like:** The QR code appears with the validator result (0 errors) and the time it expires.
+
+**Expiration:** Each QR code expires 24 hours after it is made. The SMART Health Links demo server (api.vaxx.link) stops serving it after that, and after 5 wrong passcodes, according to its published source code. Make new QR codes on the day of a demo. Cases 05 and 10 work the same way without a passcode.
+
+**Step 6: Scan the Patient QR Code**
+
+The same **Scan QR code** button used for the triage tag in Step 4 also reads patient QR codes. The dashboard tells the two kinds of QR code apart.
+
+1. In the dashboard, signed in as Abel Castillo or Ada Natarajan, select **Scan QR code**, then **Take or choose photo of QR code** and choose the saved image. A camera can also scan the QR code from another screen.
+2. Enter the passcode.
+
+**Success Looks Like:** The dashboard opens Taylor Morgan's transport, the one whose patient matches the summary's name and birth date. Under **Allergies and home medications (documented by EMS)**, a panel labeled "Patient-provided summary. Confirm it with the patient." shows asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector. If another patient's transport is open, the dashboard asks before switching. Signed in as an EMS provider who did not transport the patient, the dashboard says the summary does not match any of their transports and does not show it.
 
 ## Purpose
 
@@ -109,6 +122,7 @@ Cases 05, 07 and 10 have the patient's own health summary. The patient page play
 - PKCE required, and only trusted sign in servers accepted
 - Two sign in doors, a data loader and an EMS provider dashboard
 - Its own synthetic EMS and hospital data, checked by the HL7 FHIR Validator before it is loaded
+- A patient page that checks the patient's summary against IPS 2.0.1 with the HL7 FHIR Validator before sharing it, with an expiration and an optional passcode, and an EMS dashboard that receives and reads the patient's SMART Health Link
 - Everything listed under Features
 
 ## FHIR Data Retrieval and Use
@@ -141,7 +155,7 @@ The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether o
 - `AllergyIntolerance` and `MedicationRequest` (allergies and home medications) point to the `Patient` and the EMS `Encounter`.
 - `Provenance` points to the clinical records it covers.
 
-The app starts from the signed in provider, finds that provider's EMS transports, then reads only the patients, diagnoses and vital signs connected to those transports.
+The app starts from the signed in provider, finds that provider's EMS transports, then reads only the patients, diagnoses, vital signs, and allergies and home medications connected to those transports.
 
 **EMS Providers and the Cases:** Each transport has two EMS providers of the same licensure level, paired on purpose to show each level and the partner on the transport. The lead on the transport is recorded as the primary performer (PPRF) and the partner as the secondary performer (SPRF). The lead typically cares for the patient during transport and completes the patient care report, so the lead is also the author in that transport's Provenance. Licensure levels follow the 2019 National EMS Scope of Practice Model (NHTSA, NASEMSO), which NREMT certifies to. Each state licenses EMS providers within its borders.
 
@@ -229,6 +243,8 @@ There is no patient launch context, because an EMS provider is not tied to one p
 
 The EMS provider door accepts only two sign in servers. One is the sandbox. The other is Inferno's SMART App Launch STU2.2 test server, used only to test this app.
 
+**Patient Page and Patient QR Codes:** The patient page is not a SMART sign in door. It has no SMART launch and no access token, because it is a demo stand-in for the patient's own health app (see Kill the Clipboard). Reading a patient QR code in the EMS dashboard uses the SMART Health Links protocol, not SMART App Launch, and sends no access token.
+
 ## How the App Handles Missing Information
 
 - A missing value is shown as missing, never as normal. A vital sign that was not recorded shows a blank mark, and a missing birth date shows "Birth date unknown."
@@ -237,15 +253,17 @@ The EMS provider door accepts only two sign in servers. One is the sandbox. The 
 - Diagnoses the hospital labeled restricted are never requested. The dashboard shows only how many exist.
 - US Core 6.1.0 requires a gender on every patient. When it is not known, as for the unidentified patient in case 11, it is recorded as unknown rather than left out or guessed.
 - When something cannot be loaded, the dashboard says what failed instead of showing a blank page.
+- Each allergy shows whether it is confirmed or unconfirmed, as the EMS provider documented it.
 - When a transport has no allergy or home medication record, the dashboard says so and that this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
 - In a scanned patient summary, a section with no entries shows its IPS empty reason. An expired QR code, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
 - A patient's summary is shown only on the transport whose patient matches its name and birth date. If none or more than one of the provider's transports match, the dashboard shows nothing and asks the provider to confirm who the patient is. If another patient's transport is open, the dashboard asks before opening the matching transport.
+- On the patient page, if the HL7 FHIR Validator reports an error or cannot be reached, no QR code is made, and the page says why.
 
 ## Development
 
 **Synthetic Data:** Every patient, provider and organization in this app is synthetic. Never put real patient information into this app or the sandbox.
 
-I created all eleven cases, the patients, the EMS providers and the organizations myself. The case scenarios are in `synthetic-patient-cases.json`, and `field-to-fhir-data.json` is built from them. Every record uses a US Core 6.1.0 profile on FHIR R4 4.0.1 and passes the HL7 FHIR Validator before it is loaded.
+I created all eleven cases, the patients, the EMS providers and the organizations myself. The case scenarios are in `synthetic-patient-cases.json`, and `field-to-fhir-data.json` is built from them. Every record uses a US Core 6.1.0 profile on FHIR R4 4.0.1 and passes the HL7 FHIR Validator before it is loaded. The patient summaries for the patient QR codes use IPS 2.0.1 profiles and pass the validator before a QR code is made.
 
 **How the Data Was Built:** I built this data by hand instead of generating it with a tool such as Synthea, so each case could show a specific EMS to hospital situation. I first developed the patients, the EMS agency, the three receiving hospitals and the EMS providers on the public HAPI FHIR test server, following the implementation guides this use case requires, FHIR R4 4.0.1 and US Core 6.1.0. When the sandbox reset, the app could no longer find the providers, because their server IDs had changed. Following my instructor's fix steps, I revised the data so the app finds every record by its own identifier, coded the diagnoses with an encoder, set separate permissions for each sign in door, and added records for specific cases to demonstrate the use case. The full dataset is one FHIR transaction Bundle in `field-to-fhir-data.json`. That file is the master copy. The data loader sends it to the sandbox, and it can be loaded again at any time.
 
@@ -264,6 +282,9 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 | Restricted diagnoses | HL7 confidentiality code R |
 | Unidentified patient naming | AHIMA guidance, using a temporary alias instead of "John Doe" |
 | Triage tag number | NASEMSO, with a state prefix |
+| Allergies, reactions and home medications | RxNorm and SNOMED CT, checked on the HL7 terminology server (tx.fhir.org) and NLM RxNav, with dose units in UCUM |
+| Insulin lispro pen maximum dose per injection | FDA prescribing information (DailyMed) |
+| Patient identification for patient QR codes | The Joint Commission National Patient Safety Goal NPSG.01.01.01 |
 
 **Secret Protection**
 
