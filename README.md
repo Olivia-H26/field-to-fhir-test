@@ -152,6 +152,8 @@ Patients, practitioners, roles and organizations have no Provenance. FHIR R4 Pro
 
 **Allergies and Home Medications:** On every transport except case 11, the EMS provider documents allergies and home medications (US Core AllergyIntolerance and MedicationRequest). Each record points to the EMS transport and is covered by that transport's EMS Provenance, and records of what the patient reported name the patient as the source (`AllergyIntolerance.asserter` and `MedicationRequest.reportedReference`). The verification status of each reported allergy is the EMS provider's judgment: confirmed for cases 04, 06 and 07 and unconfirmed for cases 03 and 09. A patient who reports no allergies has a No known allergy record (SNOMED CT 716186003, `verificationStatus = confirmed`). Reported home medications use `intent = plan`, as US Core 6.1.0 specifies for reported medications, and no prescriber is recorded because the prescriber is not known. A patient who reports no home medications has a No known medications record (SNOMED CT 787481004). The case 11 patient is unresponsive and cannot be asked, so case 11 has no allergy or medication records. A missing record does not mean the patient has no known allergies or takes no medications.
 
+**Patient QR Codes:** Cases 05, 07 and 10 each have the patient's own International Patient Summary (IPS 2.0.1) in `patient-qr-summaries.json`, with the patient as author. These are the patients' own records, separate from the EMS transport data, and they are not loaded into the sandbox. Each summary has the three sections IPS requires: Problems, Allergies and Intolerances, and Medication Summary. The patient page (`patient-qr.html`) is a demo stand-in for the patient's own health app. The patient chooses who they are and taps Show my QR code. The page checks the summary with the HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded because the patients carry US Core race and ethnicity extensions), encrypts it on the device, and stores only the encrypted file as a SMART Health Link on the SMART Health Links demo server (api.vaxx.link). The QR code expires after 24 hours. The case 07 patient chooses a passcode, and the QR code requires it (SMART Health Links flag P). Save QR image downloads the QR code so the EMS dashboard can scan it from a picture. Scanned with a phone camera, a QR code opens the public SMART Health Links viewer (viewer.tcpdev.org), as the class starter app does.
+
 **Unidentified Patients (Mass Casualty Incident):** When a patient is unresponsive with no ID and cannot be identified, the record uses a temporary alias name (FHIR `name.use = temp`) instead of "John Doe," and gender is recorded as unknown rather than assumed.
 
 The triage tag ID from the scene is stored on both the EMS transport and the hospital visit, so the outcome matches without a name. The dashboard shows the tag as a QR code. It holds only the app's sign in address and the triage tag number (for example MI-0107, with a state prefix as NASEMSO recommends), with no name and no health information. Scanning it, with the phone camera or the dashboard's Scan triage tag button, asks the server only for the signed in EMT's own transports with that triage tag identifier (`Encounter?identifier=…&participant=…`) and opens the patient if there is one. Anyone else sees that the tag is not on any of their transports, without learning whether it exists.
@@ -245,7 +247,9 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 
 - The app is a public client, so there is no client secret, password or key in this repository or its history.
 - The access token is kept only in the browser tab while the user is signed in. Sign out erases it, it is never saved to the repository, and the app never displays it.
-- The data loader sends only synthetic data to the public HL7 FHIR Validator.
+- The data loader and the patient page send only synthetic data to the public HL7 FHIR Validator.
+- The patient page makes a new encryption key for each QR code on the device. Only the encrypted summary is stored on the SMART Health Links demo server, and the key is only inside the QR code, so anyone with the QR code, and for case 07 the passcode, can read it before it expires. The summaries are synthetic.
+- The demo server stops serving a patient QR code after it expires. Its published source code (github.com/jmandel/vaxx.link) also turns a link off after 5 wrong passcodes.
 
 **Privacy, Confidentiality and Security**
 
@@ -263,6 +267,9 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 - The HL7 FHIR Validator cannot find the NUBC code system, so it gives a warning and cannot check the discharge disposition codes. These codes were checked against the CMS Blue Button code list instead.
 - The sandbox is a test server. Its capability statement does not declare US Core, so some Inferno US Core server tests fail because of the server, not the data.
 - In a real system each EMS provider would sign in with their own account instead of choosing from a list.
+- The patient page has no sign in, so anyone with its address can make QR codes for the three synthetic patients. In real use, the patient's own health app would require the patient to sign in.
+- The patient page reads the summaries from `patient-qr-summaries.json`, not from a FHIR server. In real use, the patient's health app would build the summary from the patient's records after a SMART patient sign in.
+- The patient QR codes use the SMART Health Links demo server (api.vaxx.link), a test server, so new QR codes are made before each demo.
 
 ## Kill the Clipboard
 
@@ -274,8 +281,10 @@ Not applicable. Field to FHIR is a provider facing app, so the Kill the Clipboar
 | --- | --- |
 | `launch.html` | EMS provider sign in page. Starts a SMART standalone provider launch with PKCE and accepts only trusted sign in servers. |
 | `index.html` | Dashboard after sign in. Shows only the signed in EMS provider's own transports. |
+| `patient-qr.html` | Patient page, a demo stand-in for the patient's own health app. Makes the patient's SMART Health Link QR code. |
 | `admin-load.html` | Data loader. Signs in Dr. Albertine Orn only and loads the synthetic data after it passes the HL7 FHIR Validator. |
 | `health.html` | Hosting check. |
 | `js/smart-config.js` | The sandbox sign in address for the EMS provider door, with its scope limit. |
 | `field-to-fhir-data.json` | The synthetic data, as one FHIR transaction Bundle. |
 | `synthetic-patient-cases.json` | The synthetic case scenarios the data is built from. |
+| `patient-qr-summaries.json` | The synthetic patient summaries (IPS 2.0.1) for the patient QR codes. |
