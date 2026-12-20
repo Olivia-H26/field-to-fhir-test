@@ -62,7 +62,7 @@ Each transport shows the patient, the EMS providers on the transport, the receiv
 Case 11 is a patient who arrived unidentified. The transport shows triage tag MI-0107 as a QR code.
 
 1. Sign in as Abby Kowalski or Aaron Hale and open case 11.
-2. Scan the QR code with a phone camera, or select **Scan triage tag** in the dashboard and point the camera at it. In that same window you can also type MI-0107 and select **Look up**.
+2. Scan the QR code with a phone camera, or select **Scan QR code** in the dashboard and point the camera at it. In that same window you can also type MI-0107 and select **Look up**.
 
 **Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your transports."
 
@@ -72,11 +72,10 @@ Cases 05, 07 and 10 have the patient's own health summary. The patient page play
 
 1. In another browser tab, open https://olivia-h26.github.io/field-to-fhir/patient-qr.html.
 2. Choose **Taylor Morgan (F2F-07)**, choose a passcode, and select **Show my QR code**. Then select **Save QR image**.
-3. In the dashboard, signed in as Abel Castillo or Ada Natarajan, open Taylor Morgan's transport.
-4. Under **Patient's own QR code**, select **Scan patient QR code**, then **Take or choose photo of QR code** and choose the saved image. A camera can also scan the QR code from another screen.
-5. Enter the passcode.
+3. In the dashboard, signed in as Abel Castillo or Ada Natarajan, select **Scan QR code**, then **Take or choose photo of QR code** and choose the saved image. A camera can also scan the QR code from another screen.
+4. Enter the passcode.
 
-**Success Looks Like:** A panel labeled "Patient-provided summary. Confirm it with the patient." shows asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector, below **Allergies and home medications (documented by EMS)**. Cases 05 and 10 work the same way without a passcode.
+**Success Looks Like:** The dashboard opens Taylor Morgan's transport, the one whose patient matches the summary's name and birth date. Under **Allergies and home medications (documented by EMS)**, a panel labeled "Patient-provided summary. Confirm it with the patient." shows asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector. Cases 05 and 10 work the same way without a passcode. Signed in as an EMS provider who did not transport the patient, the dashboard says the summary does not match any of their transports and does not show it.
 
 ## Purpose
 
@@ -130,7 +129,7 @@ Cases 05, 07 and 10 have the patient's own health summary. The patient page play
 | Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` |
 | Shows the allergies and home medications EMS documented | `AllergyIntolerance?patient=…` and `MedicationRequest?patient=…`, keeping only the records on this transport | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` |
 
-**Patient QR Code:** Reading a patient QR code is not a request to the sandbox and sends no access token. The dashboard sends the SMART Health Links manifest request (recipient, and the passcode if the QR code needs one) to the link's address, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document (a document Bundle whose first entry is a Composition of type LOINC 60591-5). Nothing from it is saved.
+**Patient QR Code:** Reading a patient QR code is not a request to the sandbox and sends no access token. The dashboard sends the SMART Health Links manifest request (recipient, and the passcode if the QR code needs one) to the link's address, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document (a document Bundle whose first entry is a Composition of type LOINC 60591-5). It shows the summary only on the one transport of this provider whose patient matches the summary's name and birth date, two patient identifiers as The Joint Commission's National Patient Safety Goal NPSG.01.01.01 recommends. Nothing from it is saved.
 
 The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether one SNOMED CT code includes the other (`CodeSystem/$subsumes`). No patient information is sent, only the two codes.
 
@@ -175,7 +174,7 @@ Patients, practitioners, roles and organizations have no Provenance. FHIR R4 Pro
 
 **Unidentified Patients (Mass Casualty Incident):** When a patient is unresponsive with no ID and cannot be identified, the record uses a temporary alias name (FHIR `name.use = temp`) instead of "John Doe," and gender is recorded as unknown rather than assumed.
 
-The triage tag ID from the scene is stored on both the EMS transport and the hospital visit, so the outcome matches without a name. The dashboard shows the tag as a QR code. It holds only the app's sign in address and the triage tag number (for example MI-0107, with a state prefix as NASEMSO recommends), with no name and no health information. Scanning it, with the phone camera or the dashboard's Scan triage tag button, asks the server only for the signed in EMT's own transports with that triage tag identifier (`Encounter?identifier=…&participant=…`) and opens the patient if there is one. Anyone else sees that the tag is not on any of their transports, without learning whether it exists.
+The triage tag ID from the scene is stored on both the EMS transport and the hospital visit, so the outcome matches without a name. The dashboard shows the tag as a QR code. It holds only the app's sign in address and the triage tag number (for example MI-0107, with a state prefix as NASEMSO recommends), with no name and no health information. Scanning it, with the phone camera or the dashboard's Scan QR code button, asks the server only for the signed in EMT's own transports with that triage tag identifier (`Encounter?identifier=…&participant=…`) and opens the patient if there is one. Anyone else sees that the tag is not on any of their transports, without learning whether it exists.
 
 Once the hospital identifies the patient, the alias record points to the identified record with a FHIR `Patient.link` of type `replaced-by`, which in FHIR means the alias record must no longer be used and the identified record is used in its place. The dashboard follows that link and shows the identified name.
 
@@ -240,7 +239,7 @@ The EMS provider door accepts only two sign in servers. One is the sandbox. The 
 - When something cannot be loaded, the dashboard says what failed instead of showing a blank page.
 - When a transport has no allergy or home medication record, the dashboard says so and that this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
 - In a scanned patient summary, a section with no entries shows its IPS empty reason. An expired QR code, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
-- If the name or birth date in a patient's summary does not match the transport's patient, the dashboard says so.
+- A patient's summary is shown only on the transport whose patient matches its name and birth date. If none or more than one of the provider's transports match, the dashboard shows nothing and asks the provider to confirm who the patient is.
 
 ## Development
 
@@ -294,6 +293,7 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 - The patient page has no sign in, so anyone with its address can make QR codes for the three synthetic patients. In real use, the patient's own health app would require the patient to sign in.
 - The patient page reads the summaries from `patient-qr-summaries.json`, not from a FHIR server. In real use, the patient's health app would build the summary from the patient's records after a SMART patient sign in.
 - The patient QR codes use the SMART Health Links demo server (api.vaxx.link), a test server, so new QR codes are made before each demo.
+- A patient's summary opens only for a patient who already has one of the provider's transports. In the field, EMS might scan the QR code before the transport record exists.
 
 ## Kill the Clipboard
 
@@ -304,8 +304,8 @@ Field to FHIR is provider facing. Its Kill the Clipboard feature is on the recei
 **How It Works**
 
 1. On the patient page, the patient chooses who they are and selects **Show my QR code**. The page checks the summary with the HL7 FHIR Validator, encrypts it on the device, and stores only the encrypted file on the SMART Health Links demo server. The QR code expires after 24 hours. The case 07 patient also chooses a passcode.
-2. The EMS provider opens the transport and selects **Scan patient QR code**. The dashboard asks for the passcode if the QR code needs one, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document.
-3. The dashboard shows the summary labeled "Patient-provided summary. Confirm it with the patient." below the allergies and home medications EMS documented.
+2. The EMS provider selects **Scan QR code**. The dashboard asks for the passcode if the QR code needs one, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document.
+3. The dashboard opens the transport whose patient matches the summary's name and birth date and shows the summary labeled "Patient-provided summary. Confirm it with the patient." below the allergies and home medications EMS documented.
 
 **How It Reduces Repeated Information Collection:** The patient does not have to recall their conditions, allergies and medications with exact names and doses, and the EMS provider does not have to write them down again. This matters most when the patient cannot answer well, such as case 05 (confused from low blood sugar) and case 10 (slurred speech). The EMS provider still confirms the information with the patient whenever possible.
 
@@ -325,7 +325,7 @@ Field to FHIR is provider facing. Its Kill the Clipboard feature is on the recei
 | File | Purpose |
 | --- | --- |
 | `launch.html` | EMS provider sign in page. Starts a SMART standalone provider launch with PKCE and accepts only trusted sign in servers. |
-| `index.html` | Dashboard after sign in. Shows only the signed in EMS provider's own transports, and reads patient QR codes. |
+| `index.html` | Dashboard after sign in. Shows only the signed in EMS provider's own transports, and reads triage tag and patient QR codes. |
 | `patient-qr.html` | Patient page, a demo stand-in for the patient's own health app. Makes the patient's SMART Health Link QR code. |
 | `admin-load.html` | Data loader. Signs in Dr. Albertine Orn only and loads the synthetic data after it passes the HL7 FHIR Validator. |
 | `health.html` | Hosting check. |
