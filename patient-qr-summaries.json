@@ -6,6 +6,7 @@
       "case": "F2F-05",
       "patient": "Riley Parker",
       "passcodeRequired": false,
+      "summaryDate": "2026-11-14T12:05:00-05:00",
       "bundle": {
         "resourceType": "Bundle",
         "meta": {
@@ -582,6 +583,7 @@
       "case": "F2F-07",
       "patient": "Taylor Morgan",
       "passcodeRequired": true,
+      "summaryDate": "2026-11-14T15:30:00-05:00",
       "bundle": {
         "resourceType": "Bundle",
         "meta": {
@@ -1143,6 +1145,7 @@
       "case": "F2F-10",
       "patient": "Quinn Harris",
       "passcodeRequired": false,
+      "summaryDate": "2026-11-15T02:20:00-05:00",
       "bundle": {
         "resourceType": "Bundle",
         "meta": {

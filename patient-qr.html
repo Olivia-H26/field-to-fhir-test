@@ -117,9 +117,9 @@ $("make").addEventListener("click", async () => {
     const iso = now.toISOString();
     const exp = Math.floor(now.getTime() / 1000) + QR_HOURS * 3600;
     const b = JSON.parse(JSON.stringify(current.bundle));
-    b.timestamp = iso;
+    b.timestamp = current.summaryDate;
     b.identifier.value = current.case + "-IPS-" + iso.replace(/[^0-9]/g, "").slice(0, 14);
-    b.entry[0].resource.date = iso;
+    b.entry[0].resource.date = current.summaryDate;
 
     say("Checking your summary with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute...");
     const ctrl = new AbortController();
@@ -174,7 +174,7 @@ $("make").addEventListener("click", async () => {
     lastQr = q;
     $("save").hidden = false;
     say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : "") +
-      " It expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).", "ok");
+      " Summary dated " + new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).", "ok");
   } catch (e) {
     say("QR code not made: " + (e.name === "AbortError" ? "the validator timed out" : e.message), "bad");
   } finally {
