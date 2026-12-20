@@ -50,7 +50,7 @@ Each EMS provider sees only the transports they worked. The table shows each pro
 
 **Step 3: Review the Transports**
 
-Each transport shows the patient, the EMS providers on the transport, the receiving hospital, the EMS field impression, the hospital discharge diagnosis and disposition, and the vital signs from the scene and from hospital arrival.
+Each transport shows the patient, the EMS providers on the transport, the receiving hospital, the EMS field impression, the hospital discharge diagnosis and disposition, the vital signs from the scene and from hospital arrival, and the allergies and home medications EMS documented.
 
 1. Under **My EMS patients**, select a transport.
 2. Compare the **EMS field impression** with the **Hospital discharge diagnosis**.
@@ -66,6 +66,18 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 
 **Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your transports."
 
+**Step 5: Share and Scan a Patient QR Code**
+
+Cases 05, 07 and 10 have the patient's own health summary. The patient page plays the patient's health app.
+
+1. In another browser tab, open https://olivia-h26.github.io/field-to-fhir/patient-qr.html.
+2. Choose **Taylor Morgan (F2F-07)**, choose a passcode, and select **Show my QR code**. Then select **Save QR image**.
+3. In the dashboard, signed in as Abel Castillo or Ada Natarajan, open Taylor Morgan's transport.
+4. Under **Patient's own QR code**, select **Scan patient QR code**, then **Take or choose photo of QR code** and choose the saved image. A camera can also scan the QR code from another screen.
+5. Enter the passcode.
+
+**Success Looks Like:** A panel labeled "Patient-provided summary. Confirm it with the patient." shows asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector, below **Allergies and home medications (documented by EMS)**. Cases 05 and 10 work the same way without a passcode.
+
 ## Purpose
 
 **Who It Is For and the Problem It Addresses:** EMS providers rarely learn the hospital outcome for the patients they bring in. This app gives EMS providers in the field a read only view of their own transports, with the hospital discharge diagnosis next to their field impression.
@@ -77,6 +89,8 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 - Compare vital signs from the scene and from hospital arrival
 - See the EMS provider they worked with on each transport
 - Open an unidentified patient's transport by triage tag
+- See the allergies and home medications documented on each transport
+- Scan a patient's own QR code (SMART Health Link) and review the summary with the patient
 
 **Features**
 
@@ -88,6 +102,7 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 - US Core Provenance for the clinical records
 - Restricted diagnoses that are counted but never shown
 - An unidentified patient case matched by triage tag, with a QR code
+- Patient QR codes: the patient's International Patient Summary (IPS 2.0.1) shared as a SMART Health Link, with an optional passcode and a 24 hour expiration, read by the EMS dashboard
 
 **Changes from the Starter App:** The class starter app (samoanGuy7/Smart-App) is a patient facing app. A patient signs in with a patient standalone launch, sees a summary of their own sandbox record, and can share it as a SMART Health Link. Field to FHIR is provider facing and changes it in these ways.
 
@@ -113,6 +128,9 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 | Counts restricted diagnoses without reading them | `Condition?…&_security=…\|R&_summary=count` | `user/Condition.rs` |
 | Shows vital signs | `Observation?patient=…&code=…` (only the codes shown) | `user/Observation.rs` |
 | Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` |
+| Shows the allergies and home medications EMS documented | `AllergyIntolerance?patient=…` and `MedicationRequest?patient=…`, keeping only the records on this transport | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` |
+
+**Patient QR Code:** Reading a patient QR code is not a request to the sandbox and sends no access token. The dashboard sends the SMART Health Links manifest request (recipient, and the passcode if the QR code needs one) to the link's address, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document (a document Bundle whose first entry is a Composition of type LOINC 60591-5). Nothing from it is saved.
 
 The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether one SNOMED CT code includes the other (`CodeSystem/$subsumes`). No patient information is sent, only the two codes.
 
@@ -121,6 +139,7 @@ The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether o
 - `Encounter` (the EMS transport and the hospital visit) points to the `Patient`, the EMS providers (`Practitioner`) and the `Organization`.
 - `Condition` (field impression or discharge diagnosis) and `Observation` (vital signs and labs) point to the `Patient` and the `Encounter`.
 - `PractitionerRole` links each EMS provider to the EMS agency and records their licensure level. NUCC has no separate code for the Advanced EMT (AEMT) level, so AEMT providers are coded with NUCC 146M00000X Intermediate Emergency Medical Technician and the app shows them as AEMT.
+- `AllergyIntolerance` and `MedicationRequest` (allergies and home medications) point to the `Patient` and the EMS `Encounter`.
 - `Provenance` points to the clinical records it covers.
 
 The app starts from the signed in provider, finds that provider's EMS transports, then reads only the patients, diagnoses and vital signs connected to those transports.
@@ -183,6 +202,7 @@ EMS provider door
 openid fhirUser
 user/Organization.rs user/Practitioner.rs user/PractitionerRole.rs
 user/Patient.rs user/Encounter.rs user/Condition.rs user/Observation.rs
+user/AllergyIntolerance.rs user/MedicationRequest.rs
 
 Data loader door
 openid fhirUser
@@ -218,6 +238,9 @@ The EMS provider door accepts only two sign in servers. One is the sandbox. The 
 - Diagnoses the hospital labeled restricted are never requested. The dashboard shows only how many exist.
 - US Core 6.1.0 requires a gender on every patient. When it is not known, as for the unidentified patient in case 11, it is recorded as unknown rather than left out or guessed.
 - When something cannot be loaded, the dashboard says what failed instead of showing a blank page.
+- When a transport has no allergy or home medication record, the dashboard says so and that this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
+- In a scanned patient summary, a section with no entries shows its IPS empty reason. An expired QR code, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
+- If the name or birth date in a patient's summary does not match the transport's patient, the dashboard says so.
 
 ## Development
 
@@ -258,6 +281,7 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 - Diagnoses the hospital labeled restricted (HL7 confidentiality code R) are never requested. The dashboard asks the server only how many exist, then shows a notice.
 - The triage tag QR code holds only the sign in address and the tag number, with no name and no health information. It opens a patient only after sign in, and only for the EMS providers on that transport.
 - Each sign in door's permissions are limited by the sandbox itself, and the EMS provider door is read and search only.
+- A scanned patient summary is shown only on the open transport and is never saved. Reading it sends no access token to the SMART Health Links server.
 
 **Limitations**
 
@@ -273,14 +297,35 @@ Each server gives a record its own ID when the record is saved, and that ID chan
 
 ## Kill the Clipboard
 
-Not applicable. Field to FHIR is a provider facing app, so the Kill the Clipboard feature for patient facing apps does not apply.
+Field to FHIR is provider facing. Its Kill the Clipboard feature is on the receiving side: the EMS provider reads the patient's own health summary from a QR code instead of asking the patient to recall and repeat it.
+
+**What Information It Uses or Shares:** The patient's International Patient Summary (IPS 2.0.1) with problems, allergies and intolerances, and medications, plus the patient's name and birth date. It is shared as a SMART Health Link (SMART Health Cards and Links IG 1.0.0).
+
+**How It Works**
+
+1. On the patient page, the patient chooses who they are and selects **Show my QR code**. The page checks the summary with the HL7 FHIR Validator, encrypts it on the device, and stores only the encrypted file on the SMART Health Links demo server. The QR code expires after 24 hours. The case 07 patient also chooses a passcode.
+2. The EMS provider opens the transport and selects **Scan patient QR code**. The dashboard asks for the passcode if the QR code needs one, downloads the encrypted file, decrypts it in the browser with the key in the QR code, and checks that it is an IPS document.
+3. The dashboard shows the summary labeled "Patient-provided summary. Confirm it with the patient." below the allergies and home medications EMS documented.
+
+**How It Reduces Repeated Information Collection:** The patient does not have to recall their conditions, allergies and medications with exact names and doses, and the EMS provider does not have to write them down again. This matters most when the patient cannot answer well, such as case 05 (confused from low blood sugar) and case 10 (slurred speech). The EMS provider still confirms the information with the patient whenever possible.
+
+**What Currently Works:** Patient QR codes for cases 05, 07 and 10, a passcode on case 07, a 24 hour expiration, and reading the QR codes in the EMS dashboard.
+
+**Planned Improvements**
+
+- The patient's own health app making the QR code after a SMART patient sign in, instead of the demo patient page.
+- Saving what the EMS provider confirms to the transport directly from the scanned summary.
+- A handoff QR code from EMS to the receiving hospital.
+- A transfer QR code from a hospital to EMS for interfacility transfers.
+
+**What the Recipient Can Open:** The EMS provider opens the summary in the dashboard. Scanned with a phone camera, the QR code also opens in the public SMART Health Links viewer (viewer.tcpdev.org), which shows the same summary.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `launch.html` | EMS provider sign in page. Starts a SMART standalone provider launch with PKCE and accepts only trusted sign in servers. |
-| `index.html` | Dashboard after sign in. Shows only the signed in EMS provider's own transports. |
+| `index.html` | Dashboard after sign in. Shows only the signed in EMS provider's own transports, and reads patient QR codes. |
 | `patient-qr.html` | Patient page, a demo stand-in for the patient's own health app. Makes the patient's SMART Health Link QR code. |
 | `admin-load.html` | Data loader. Signs in Dr. Albertine Orn only and loads the synthetic data after it passes the HL7 FHIR Validator. |
 | `health.html` | Hosting check. |

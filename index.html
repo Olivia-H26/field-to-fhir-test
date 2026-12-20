@@ -100,6 +100,16 @@
   #scanner .row { display: flex; gap: .5rem; margin-top: .6rem; }
   #scanner .photobtn { flex: 1; text-align: center; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; border-radius: 8px; padding: .5rem; font-weight: 600; cursor: pointer; }
   #scanner input { flex: 1; padding: .4rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; text-transform: uppercase; }
+  .hx ul { margin: .3rem 0 .6rem; padding-left: 1.1rem; }
+  .hx li { margin: .25rem 0; }
+  .ptqr { border-top: 4px solid #7c3aed; }
+  .ptqr .scanbar button { border-color: #7c3aed; color: #7c3aed; }
+  .ptbanner { background: #ede9fe; color: #4c1d95; border-radius: 8px; padding: .5rem .7rem; font-weight: 600; margin: .4rem 0 .6rem; }
+  .ptwarn { background: #fef3c7; color: #92400e; border-radius: 8px; padding: .5rem .7rem; margin: .4rem 0 .6rem; }
+  .ptform { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+  .ptform input { padding: .4rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; }
+  .ptform button { border: 1px solid #7c3aed; background: #7c3aed; color: #fff; border-radius: 8px; padding: .4rem .9rem; cursor: pointer; font-weight: 600; }
+  #ptmsg.bad { color: #b91c1c; }
   footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
   footer a { color: #1d4ed8; }
   body:not(.show-std) .std, body:not(.show-std) .codeinfo, body:not(.show-std) #scopes { display: none; }
@@ -139,15 +149,15 @@
   </main>
 </div>
 
-<div id="scanner" hidden role="dialog" aria-label="Scan triage tag">
+<div id="scanner" hidden role="dialog" aria-label="Scan a QR code">
   <div class="box">
-    <strong>Scan triage tag</strong>
+    <strong id="scantitle">Scan triage tag</strong>
     <p class="muted" id="scanhint">Point the camera at the QR code on the triage tag.</p>
     <video id="scanvideo" playsinline muted></video>
     <canvas id="scancanvas" hidden></canvas>
-    <div class="row"><label class="photobtn" for="scanphoto">Take photo of tag</label>
+    <div class="row"><label class="photobtn" for="scanphoto" id="scanphotolabel">Take photo of tag</label>
       <input id="scanphoto" type="file" accept="image/*" capture="environment" hidden></div>
-    <div class="row"><input id="scaninput" placeholder="Or type the tag, e.g. MI-0107" maxlength="32" autocomplete="off">
+    <div class="row" id="scantagrow"><input id="scaninput" placeholder="Or type the tag, e.g. MI-0107" maxlength="32" autocomplete="off">
       <button id="scango" type="button">Look up</button></div>
     <div class="row"><button id="scanclose" type="button">Cancel</button></div>
   </div>
@@ -175,6 +185,8 @@ let hospitalFilter = null;
 let patientRows = [];
 let me = null;
 let isAgencyEmt = false;
+let scanMode = "tag";
+let currentCase = null;
 
 const qs = new URLSearchParams(location.search);
 const staleSignIn = (() => {
@@ -221,7 +233,8 @@ const PROFILE_NAMES = {
   "us-core-encounter": "US Core Encounter", "us-core-blood-pressure": "US Core Blood Pressure",
   "us-core-heart-rate": "US Core Heart Rate", "us-core-respiratory-rate": "US Core Respiratory Rate",
   "us-core-pulse-oximetry": "US Core Pulse Oximetry", "us-core-body-temperature": "US Core Body Temperature",
-  "us-core-observation-lab": "US Core Laboratory Result", "us-core-condition-encounter-diagnosis": "US Core Condition (Encounter Diagnosis)"
+  "us-core-observation-lab": "US Core Laboratory Result", "us-core-condition-encounter-diagnosis": "US Core Condition (Encounter Diagnosis)",
+  "us-core-allergyintolerance": "US Core AllergyIntolerance", "us-core-medicationrequest": "US Core MedicationRequest"
 };
 const profileTag = r => {
   const p = ((r && r.meta && r.meta.profile) || []).find(x => x.includes("/us/core/"));
@@ -433,14 +446,27 @@ function closeScanner() {
   v.pause(); v.srcObject = null;
   $("scanner").hidden = true;
 }
-async function openScanner() {
+const SCAN_TEXT = {
+  tag: { title: "Scan triage tag", hint: "Point the camera at the QR code on the triage tag.", photo: "Take photo of tag" },
+  patient: { title: "Scan patient QR code", hint: "Point the camera at the patient's QR code, or choose a photo of it.", photo: "Take or choose photo of QR code" }
+};
+function onScan(text) {
+  if (/shlink:\//.test(String(text || ""))) { openPatientQr(text); return; }
+  if (scanMode === "patient") { ptMessage("That QR code is not a SMART Health Link.", true); return; }
+  lookupTag(text);
+}
+async function openScanner(mode) {
   closeScanner();
+  scanMode = mode === "patient" ? "patient" : "tag";
   const session = scanSession;
   $("scanner").hidden = false;
   $("scaninput").value = "";
-  $("scanhint").textContent = "Point the camera at the QR code on the triage tag.";
+  $("scantitle").textContent = SCAN_TEXT[scanMode].title;
+  $("scanphotolabel").textContent = SCAN_TEXT[scanMode].photo;
+  $("scantagrow").hidden = scanMode === "patient";
+  $("scanhint").textContent = SCAN_TEXT[scanMode].hint;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.jsQR) {
-    $("scanhint").textContent = "Live camera is not available in this browser. Use Take photo of tag, or type the tag number."; return;
+    $("scanhint").textContent = scanMode === "patient" ? "Live camera is not available in this browser. Use the photo button." : "Live camera is not available in this browser. Use Take photo of tag, or type the tag number."; return;
   }
   let stream = null, err = null;
   try {
@@ -468,7 +494,7 @@ async function openScanner() {
       c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
       ctx.drawImage(v, 0, 0, c.width, c.height);
       const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
-      if (r && r.data) { closeScanner(); lookupTag(r.data); return; }
+      if (r && r.data) { closeScanner(); onScan(r.data); return; }
     }
     scanTimer = requestAnimationFrame(tick);
   };
@@ -487,11 +513,11 @@ $("scanphoto").addEventListener("change", async () => {
     c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
     ctx.drawImage(bmp, 0, 0, c.width, c.height);
     const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "attemptBoth" });
-    if (r && r.data) { closeScanner(); lookupTag(r.data); }
+    if (r && r.data) { closeScanner(); onScan(r.data); }
     else $("scanhint").textContent = "No QR code found in that photo. Hold the phone steady, fill the frame with the QR, and try again.";
   } catch (e) { $("scanhint").textContent = "Could not read that photo: type the tag number."; }
 });
-$("scanbtn").addEventListener("click", openScanner);
+$("scanbtn").addEventListener("click", () => openScanner("tag"));
 $("scanclose").addEventListener("click", closeScanner);
 $("scango").addEventListener("click", () => { const t = $("scaninput").value; closeScanner(); lookupTag(t); });
 $("scaninput").addEventListener("keydown", e => { if (e.key === "Enter") $("scango").click(); });
@@ -593,6 +619,7 @@ function orgHtml(o, fallback) {
 }
 
 async function showCase(p, tag) {
+  currentCase = { p, tag };
   $("detail").innerHTML = '<div class="panel"><p class="muted">Loading ' + esc(nameOf(p)) + '…</p></div>';
   try {
     const [emsEnc, hospEnc, emsDx, hospDx, obsB] = await Promise.all([
@@ -622,6 +649,14 @@ async function showCase(p, tag) {
     const identified = tagId && repl ? await readRef("Patient", repl.other) : null;
     const tagOk = tagId && emsEnc && hospEnc && tagValue(emsEnc, TRIAGE_SYS) === tagId && tagValue(hospEnc, TRIAGE_SYS) === tagId;
     const outcome = await compareCodes(emsDx && code0(emsDx.code).code, hospDx && code0(hospDx.code).code);
+
+    const [algB, medB] = emsEnc ? await Promise.all([
+      client.request({ url: "AllergyIntolerance?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }),
+      client.request({ url: "MedicationRequest?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } })
+    ]) : [{}, {}];
+    const onTransport = (b, type) => (b.entry || []).map(e => e.resource).filter(r => r && r.resourceType === type && refIs(r.encounter, "Encounter", emsEnc.id));
+    const emsAlg = emsEnc ? onTransport(algB, "AllergyIntolerance") : [];
+    const emsMed = emsEnc ? onTransport(medB, "MedicationRequest") : [];
 
     const linked = hospEnc && emsDx && (hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id));
     const ver = c => code0(c && c.verificationStatus).code || "";
@@ -676,7 +711,24 @@ async function showCase(p, tag) {
           <thead><tr><th>Vital</th><th>EMS (on scene)</th><th>Hospital (arrival)</th><th class="codeinfo">US Core 6.1.0 profile</th></tr></thead>
           <tbody>${VITALS.map(d => `<tr><td>${d.label}</td><td>${esc(vitalFor(emsObs, d))}</td><td>${esc(vitalFor(hospObs, d))}</td><td class="codeinfo">${profileTag(findVital(emsObs, d) || findVital(hospObs, d))}</td></tr>`).join("")}</tbody>
         </table>
+      </div>
+      <div class="panel hx" style="margin-top:1rem">
+        <h3>Allergies and home medications (documented by EMS)</h3>
+        <div>${readTag("AllergyIntolerance")}${readTag("MedicationRequest")}</div>
+        <h4>Allergies</h4>
+        ${emsAlg.length ? `<ul>${emsAlg.map(algItem).join("")}</ul>` : '<p class="muted">No allergy record on this transport. This does not mean the patient has no known allergies.</p>'}
+        <h4>Home medications</h4>
+        ${emsMed.length ? `<ul>${emsMed.map(medItem).join("")}</ul>` : '<p class="muted">No home medication record on this transport. This does not mean the patient takes no medications.</p>'}
+        <p class="muted">The patient is the source of these records. EMS documented them on this transport.</p>
+      </div>
+      <div class="panel ptqr" style="margin-top:1rem">
+        <h3>Patient's own QR code</h3>
+        <div class="scanbar"><button id="ptscanbtn" type="button">Scan patient QR code</button>
+          <span class="muted">Reads the patient's SMART Health Link. Nothing is saved.</span></div>
+        <p id="ptmsg" role="status" hidden></p>
+        <div id="ptsummary"></div>
       </div>`;
+    $("ptscanbtn").addEventListener("click", () => openScanner("patient"));
     if (tagId && window.qrcode) {
       const q = qrcode(0, "M"); q.addData(scanLink(tagId)); q.make();
       document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
@@ -684,6 +736,127 @@ async function showCase(p, tag) {
   } catch (e) {
     $("detail").innerHTML = '<div class="panel"><p class="muted">Could not load this case: ' + esc(e.message) + '</p></div>';
   }
+}
+function algItem(a) {
+  const c = code0(a.code);
+  const vs = code0(a.verificationStatus).code;
+  const rx = (a.reaction || [])[0];
+  const react = rx ? ccText((rx.manifestation || [])[0]) + (rx.severity ? ", " + rx.severity : "") : "";
+  return `<li><b>${esc(ccText(a.code))}</b>${react ? " · " + esc(react) : ""}${vs ? ` <span class="pill">${esc(vs)}</span>` : ""}
+    <span class="codeinfo">${c.system && c.system.includes("snomed") ? "SNOMED" : "RxNorm"} ${esc(c.code || "")}</span> ${profileTag(a)}</li>`;
+}
+function medItem(m) {
+  const c = code0(m.medicationCodeableConcept);
+  const dose = ((m.dosageInstruction || [])[0] || {}).text || "";
+  return `<li><b>${esc(ccText(m.medicationCodeableConcept))}</b>${dose ? "<br>" + esc(dose) : ""}
+    <span class="codeinfo">${c.system && c.system.includes("snomed") ? "SNOMED" : "RxNorm"} ${esc(c.code || "")}</span> ${profileTag(m)}</li>`;
+}
+
+const SHL_RECIPIENT = "Field to FHIR EMS dashboard";
+const b64urlToBytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+function ptMessage(text, bad) {
+  const m = $("ptmsg");
+  if (!m) { scanMessage(text, !bad); return; }
+  m.hidden = !text; m.textContent = text || ""; m.className = bad ? "bad" : "muted";
+}
+function parseShl(text) {
+  const m = String(text || "").match(/shlink:\/([A-Za-z0-9_-]+)/);
+  if (!m) throw new Error("no SMART Health Link found in the QR code");
+  const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(m[1])));
+  let u;
+  try { u = new URL(payload.url); } catch (e) { throw new Error("the link has no valid address"); }
+  if (u.protocol !== "https:") throw new Error("the link address is not https");
+  if (String(payload.url).length > 128) throw new Error("the link address is longer than 128 characters");
+  if (typeof payload.key !== "string" || payload.key.length !== 43) throw new Error("the link key is not valid");
+  if ((payload.flag || "").includes("U")) throw new Error("direct file links (flag U) are not supported");
+  return payload;
+}
+
+async function openPatientQr(text) {
+  if (!currentCase || !$("ptsummary")) { scanMessage("Open the transport first, then use Scan patient QR code on that page."); return; }
+  $("ptsummary").innerHTML = "";
+  let payload;
+  try { payload = parseShl(text); } catch (e) { ptMessage("Could not read this QR code: " + e.message + ".", true); return; }
+  if (payload.exp && payload.exp * 1000 < Date.now()) { ptMessage("This QR code expired " + when(payload.exp * 1000) + ". Ask the patient to make a new one.", true); return; }
+  if ((payload.flag || "").includes("P")) { askPasscode(payload); return; }
+  fetchShl(payload, null);
+}
+
+function askPasscode(payload, note) {
+  const box = $("ptsummary");
+  box.innerHTML = `<div class="ptform"><label for="ptpc"><b>This QR code needs the patient's passcode.</b> Ask the patient.</label>
+    <input id="ptpc" type="password" autocomplete="off" maxlength="40"><button id="ptpcgo" type="button">Open</button></div>`;
+  ptMessage(note || "", !!note);
+  const go = () => { const v = $("ptpc").value; if (v) fetchShl(payload, v); };
+  $("ptpcgo").addEventListener("click", go);
+  $("ptpc").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  $("ptpc").focus();
+}
+
+async function fetchShl(payload, passcode) {
+  const forCase = currentCase;
+  ptMessage("Opening the patient's SMART Health Link…");
+  try {
+    const body = { recipient: SHL_RECIPIENT };
+    if (passcode) body.passcode = passcode;
+    const r = await fetch(payload.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (r.status === 401) {
+      const j = await r.json().catch(() => ({}));
+      const left = typeof j.remainingAttempts === "number" ? j.remainingAttempts : null;
+      askPasscode(payload, left === null ? "Wrong passcode." : left > 0 ? "Wrong passcode. " + left + " tries left." : "Wrong passcode. No tries left: this QR code no longer works.");
+      return;
+    }
+    if (!r.ok) throw new Error(r.status === 404 ? "the link is no longer active or has expired" : "the server answered HTTP " + r.status);
+    const manifest = await r.json();
+    const files = (manifest.files || []).filter(f => f.contentType === "application/fhir+json");
+    if (!files.length) throw new Error("the link has no FHIR file");
+    const jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
+    const key = b64urlToBytes(payload.key);
+    const docs = [];
+    for (const f of files) {
+      const jwe = f.embedded || await fetch(f.location).then(x => { if (!x.ok) throw new Error("the file download answered HTTP " + x.status); return x.text(); });
+      const { plaintext } = await jose.compactDecrypt(jwe.trim(), key);
+      docs.push(JSON.parse(new TextDecoder().decode(plaintext)));
+    }
+    if (currentCase !== forCase) return;
+    const ips = docs.find(d => d && d.resourceType === "Bundle" && d.type === "document" &&
+      ((d.entry || [])[0] || {}).resource && d.entry[0].resource.resourceType === "Composition" &&
+      ((d.entry[0].resource.type || {}).coding || []).some(c => c.system === "http://loinc.org" && c.code === "60591-5"));
+    if (!ips) throw new Error("the file is not an International Patient Summary");
+    showIps(ips, forCase.p);
+    ptMessage("");
+  } catch (e) {
+    ptMessage("Could not open the patient's QR code: " + e.message + ".", true);
+  }
+}
+
+function showIps(bundle, transportPatient) {
+  const byUrl = new Map((bundle.entry || []).map(e => [e.fullUrl, e.resource]));
+  const comp = bundle.entry[0].resource;
+  const subj = byUrl.get((comp.subject || {}).reference) || {};
+  const author = (comp.author || []).map(a => { const r = byUrl.get(a.reference); return r ? (r.resourceType === "Patient" ? "the patient, " + nameOf(r) : (r.name && (typeof r.name === "string" ? r.name : nameOf(r))) || r.resourceType) : a.display || "not stated"; }).join(", ");
+  const same = nameOf(subj).toLowerCase() === nameOf(transportPatient).toLowerCase() && subj.birthDate && subj.birthDate === transportPatient.birthDate;
+  const itemOf = r => {
+    if (!r) return "";
+    if (r.resourceType === "AllergyIntolerance") return algItem(r);
+    if (r.resourceType === "MedicationRequest" || r.resourceType === "MedicationStatement") return medItem(r);
+    return `<li><b>${esc(ccText(r.code))}</b> ${profileTag(r)}</li>`;
+  };
+  const narrative = sec => sec.text && sec.text.div ? new DOMParser().parseFromString(sec.text.div, "text/html").body.textContent : "";
+  const secs = (comp.section || []).map(sec => {
+    const items = (sec.entry || []).map(e => byUrl.get(e.reference)).filter(Boolean);
+    const body = items.length ? `<ul>${items.map(itemOf).join("")}</ul>`
+      : sec.emptyReason ? `<p class="muted">Empty: ${esc(ccText(sec.emptyReason))}</p>`
+      : `<p class="muted">${esc(narrative(sec) || "No entries.")}</p>`;
+    return `<h4>${esc(sec.title || ccText(sec.code))}</h4>${body}`;
+  }).join("");
+  $("ptsummary").innerHTML = `
+    <div class="ptbanner">Patient-provided summary. Confirm it with the patient.</div>
+    ${same ? "" : `<div class="ptwarn">The name or birth date in this summary does not match this transport's patient. Confirm who the patient is.</div>`}
+    <div class="muted">International Patient Summary for <b>${esc(nameOf(subj) || "unknown")}</b>${subj.birthDate ? ", born " + esc(born(subj.birthDate)) : ""}.
+      Made ${esc(when(comp.date))}. Author: ${esc(author)}.</div>
+    <div class="hx">${secs}</div>
+    <p class="muted">Not saved. Anything confirmed with the patient is documented on the transport by the EMS provider.</p>`;
 }
 </script>
 </body>
