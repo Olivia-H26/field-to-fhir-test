@@ -1039,13 +1039,16 @@ const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").
 let handoffQr = null;
 
 async function shareHandoff() {
-  const c = currentCase && currentCase.ctx;
+  const started = currentCase;
+  const c = started && started.ctx;
   if (!c) return;
-  const say = (text, bad) => { $("hostatus").className = bad ? "bad" : "muted"; $("hostatus").textContent = text; };
+  const here = () => currentCase === started;
+  const say = (text, bad) => { if (!here()) return; $("hostatus").className = bad ? "bad" : "muted"; $("hostatus").textContent = text; };
   $("hobtn").disabled = true; $("hoqr").innerHTML = ""; $("hopass").innerHTML = ""; $("hosave").hidden = true; handoffQr = null;
   try {
     say("Reading this transport's records…");
     const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
+    if (!here()) return;
     const observations = (ob.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Observation");
     const lead = c.members.find(m => code0((m.part.type || [])[0]).code === "PPRF");
     const bundle = buildHandoff({
@@ -1067,6 +1070,7 @@ async function shareHandoff() {
       if (!vr.ok) throw new Error("the validator answered HTTP " + vr.status);
       vj = await vr.json();
     } finally { clearTimeout(timer); }
+    if (!here()) return;
     const issues = (vj.outcomes || []).flatMap(o => o.issues || []);
     const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
     const warnings = issues.filter(i => i.level === "WARNING");
@@ -1082,6 +1086,7 @@ async function shareHandoff() {
       .encrypt(key);
     const passcode = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
     const exp = Math.floor(Date.now() / 1000) + Number($("hoexp").value) * 60;
+    if (!here()) return;
     say("Creating the SMART Health Link…");
     const created = await fetch(SHL_HOST, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ passcode, exp }) });
     if (!created.ok) throw new Error("the SMART Health Links server answered HTTP " + created.status);
@@ -1092,6 +1097,7 @@ async function shareHandoff() {
     if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
     const payload = { url, key: b64url(key), exp, flag: "P", label: "EMS handoff" };
     const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
+    if (!here()) return;
     const q = qrcode(0, "M"); q.addData(link); q.make();
     $("hoqr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
     handoffQr = q;
@@ -1102,7 +1108,7 @@ async function shareHandoff() {
   } catch (e) {
     say("Handoff not shared: " + (e.name === "AbortError" ? "the validator timed out" : e.message) + ".", true);
   } finally {
-    if ($("hobtn")) $("hobtn").disabled = false;
+    if (here() && $("hobtn")) $("hobtn").disabled = false;
   }
 }
 document.addEventListener("click", e => {
