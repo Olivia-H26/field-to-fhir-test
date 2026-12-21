@@ -1,6 +1,6 @@
 {
   "title": "Field to FHIR: synthetic case scenarios",
-  "purpose": "Eleven synthetic EMS-to-hospital case scenarios. field-to-fhir-data.json is built from these scenarios.",
+  "purpose": "Eleven synthetic EMS-to-hospital case scenarios. field-to-fhir-data-1.json and field-to-fhir-data-2.json are built from these scenarios.",
   "syntheticOnly": true,
   "caseCount": 11,
   "cases": [

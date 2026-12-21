@@ -26,7 +26,7 @@ In a real EMS organization, its own systems would supply this data. In this demo
 
 1. Open https://olivia-h26.github.io/field-to-fhir/admin-load.html and select **Sign in (admin)**.
 2. On the sandbox sign-in page choose **Dr. Albertine Orn**. Anyone else is turned away.
-3. Select **Load demo data**. The page sends the whole synthetic data file to the HL7 FHIR Validator first. If the validator reports any error, nothing is loaded. If it reports no errors, the page creates the records that are missing and updates any that are out of date. Running it again does not create duplicates.
+3. Select **Load demo data**. The page sends both synthetic data files to the HL7 FHIR Validator first, one request for each file. If the validator reports any error, nothing is loaded. If it reports no errors, the page creates the records that are missing and updates any that are out of date. Running it again does not create duplicates.
 
 **Success Looks Like:** The page reports 0 validator errors, lists the records it created or updated, and shows **Next: EMS Provider Sign-In →**.
 
@@ -191,7 +191,7 @@ The app starts from the signed-in provider, finds that provider's EMS transports
 | F2F-10 | Sudden slurred speech and weakness | Aaron Hale, Paramedic (PPRF); Abby Kowalski, Paramedic (SPRF) | A suspected stroke that the hospital found was low blood sugar |
 | F2F-11 | Unresponsive with no ID after a multi vehicle crash | Abby Kowalski, Paramedic (PPRF); Aaron Hale, Paramedic (SPRF) | An unidentified patient matched by triage tag and later identified |
 
-The full scenarios are in `synthetic-patient-cases.json` and every record is in `field-to-fhir-data.json`.
+The full scenarios are in `synthetic-patient-cases.json`. The records are in `field-to-fhir-data-1.json` (cases 01 to 06) and `field-to-fhir-data-2.json` (cases 07 to 11). The agency, hospital and EMS provider records are in both files.
 
 **Provenance:** The data includes US Core 6.1.0 Provenance for the clinical records, one Provenance per documentation activity, 52 in all.
 
@@ -308,9 +308,9 @@ The EMS provider door accepts only two sign-in servers. One is the sandbox. The 
 
 **Synthetic Data:** Every patient, provider and organization in this app is synthetic. Never put real patient information into this app or the sandbox.
 
-I created all eleven cases, the patients, the EMS providers and the organizations myself. The case scenarios are in `synthetic-patient-cases.json`, and `field-to-fhir-data.json` is built from them. Every record uses a US Core 6.1.0 profile on FHIR R4 4.0.1 and passes the HL7 FHIR Validator before it is loaded. The patient summaries use IPS 2.0.1 profiles and pass the validator before a link is made.
+I created all eleven cases, the patients, the EMS providers and the organizations myself. The case scenarios are in `synthetic-patient-cases.json`, and `field-to-fhir-data-1.json` and `field-to-fhir-data-2.json` are built from them. Every record uses a US Core 6.1.0 profile on FHIR R4 4.0.1 and passes the HL7 FHIR Validator before it is loaded. The patient summaries use IPS 2.0.1 profiles and pass the validator before a link is made.
 
-**How the Data Was Built:** I built this data by hand instead of generating it with a tool such as Synthea, so each case could show a specific EMS to hospital situation. I first developed the patients, the EMS agency, the three receiving hospitals and the EMS providers on the public HAPI FHIR test server, following the implementation guides this use case requires, FHIR R4 4.0.1 and US Core 6.1.0. When the sandbox reset, the app could no longer find the providers, because their server IDs had changed. Following my instructor's fix steps, I revised the data so the app finds every record by its own identifier, coded the diagnoses with an encoder, set separate permissions for each sign-in door, and added records for specific cases to demonstrate the use case. The full dataset is one FHIR transaction Bundle in `field-to-fhir-data.json`. That file is the master copy. The data loader sends it to the sandbox, and it can be loaded again at any time.
+**How the Data Was Built:** I built this data by hand instead of generating it with a tool such as Synthea, so each case could show a specific EMS to hospital situation. I first developed the patients, the EMS agency, the three receiving hospitals and the EMS providers on the public HAPI FHIR test server, following the implementation guides this use case requires, FHIR R4 4.0.1 and US Core 6.1.0. When the sandbox reset, the app could no longer find the providers, because their server IDs had changed. Following my instructor's fix steps, I revised the data so the app finds every record by its own identifier, coded the diagnoses with an encoder, set separate permissions for each sign-in door, and added records for specific cases to demonstrate the use case. The full dataset is in two FHIR transaction Bundles, `field-to-fhir-data-1.json` and `field-to-fhir-data-2.json`. Those files are the master copy. The data loader sends them to the sandbox, and they can be loaded again at any time.
 
 Each server gives a record its own ID when the record is saved, and that ID changes whenever the record is saved again after a reset. The app never depends on those IDs. Every record carries its own identifier from the data file, such as F2F-01-EMS, and the app always looks records up by that identifier. Inside the file, records point to each other with temporary `urn:uuid` addresses, and the server connects those links to its own IDs when the file is loaded. The loader goes through the file twice, so a hospital visit can link to a diagnosis that comes later in the file.
 
@@ -408,6 +408,7 @@ Field to FHIR is provider facing. Its Kill the Clipboard feature is on the recei
 | `admin-load.html` | Data loader. Signs in Dr. Albertine Orn only and loads the synthetic data after it passes the HL7 FHIR Validator. |
 | `health.html` | Hosting check. |
 | `js/smart-config.js` | The sandbox sign-in address for the EMS provider door, with its scope limit. |
-| `field-to-fhir-data.json` | The synthetic data, as one FHIR transaction Bundle. |
+| `field-to-fhir-data-1.json` | The synthetic data for cases 01 to 06, as a FHIR transaction Bundle. |
+| `field-to-fhir-data-2.json` | The synthetic data for cases 07 to 11, as a FHIR transaction Bundle. |
 | `synthetic-patient-cases.json` | The synthetic case scenarios the data is built from. |
 | `patient-qr-summaries.json` | The synthetic patient summaries (IPS 2.0.1) for the patients' SMART Health Links. |
