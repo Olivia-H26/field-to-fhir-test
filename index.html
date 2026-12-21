@@ -73,7 +73,6 @@
   .banner.bad { background: #fee2e2; color: #991b1b; }
   .banner.info { background: #dbeafe; color: #1e3a8a; }
   .banner small { display: block; opacity: .8; margin-top: .2rem; }
-  .restricted { margin-top: .6rem; padding: .6rem .7rem; border: 1px dashed #b91c1c; border-radius: 8px; background: #fff7f7; font-size: .85rem; color: #7f1d1d; }
   .tagbox { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
   .tagbox .qr { background: #fff; border-radius: 6px; flex: none; }
   .tagbox .qr svg { width: 150px; height: 150px; display: block; }
@@ -107,6 +106,12 @@
   .ptform { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
   .ptform input { padding: .4rem .5rem; border: 1px solid #d1d5db; border-radius: 6px; }
   .ptform button { border: 1px solid #7c3aed; background: #7c3aed; color: #fff; border-radius: 8px; padding: .4rem .9rem; cursor: pointer; font-weight: 600; }
+  .handoff { border-top: 4px solid #0f766e; }
+  .handoff .ptform button { border-color: #0f766e; background: #0f766e; }
+  .hoqr svg { width: 260px; height: 260px; display: block; margin: .6rem 0; }
+  #hostatus.bad { color: #b91c1c; }
+  .hopass { font-size: 1.4rem; font-weight: 700; letter-spacing: .15em; color: #0f766e; margin: .4rem 0; }
+  #hosave { border: 1px solid #0f766e; color: #0f766e; background: #fff; border-radius: 8px; padding: .4rem .9rem; cursor: pointer; font-weight: 600; }
   footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
   footer a { color: #1d4ed8; }
   body:not(.show-std) .std, body:not(.show-std) .codeinfo, body:not(.show-std) #scopes { display: none; }
@@ -162,7 +167,7 @@
 </div>
 
 <footer>
-  Fictional test data · FHIR 4.0.1 · US Core 6.1.0 · SMART App Launch 2.2.0
+  Fictional test data · FHIR 4.0.1 · US Core 6.1.0 · SMART App Launch 2.2.0 · IPS 2.0.1 · SMART Health Links
   <br><span id="scopes"></span>
 </footer>
 
@@ -545,17 +550,29 @@ const VITALS = [
   { label: "Blood pressure", codes: ["85354-9"], show: o => (o.component || []).map(c => c.valueQuantity && c.valueQuantity.value).join("/") + " mmHg" },
   { label: "Heart rate", codes: ["8867-4"], unit: "/min" },
   { label: "Breathing rate", codes: ["9279-1"], unit: "/min" },
-  { label: "Oxygen saturation", codes: ["59408-5", "2708-6"], unit: "%" },
+  { label: "Breathing effort", codes: ["80341-1"], show: o => codedText(o.valueCodeableConcept) },
+  { label: "Breath sounds", codes: ["80319-7"], show: o => codedText(o.valueCodeableConcept) + ((o.component || []).filter(c => (c.code.coding || []).some(x => x.code === "80342-9")).map(c => ", " + codedText(c.valueCodeableConcept)).join("")) + ((o.note || []).map(n => ". " + n.text).join("")) },
+  { label: "Oxygen saturation", codes: ["59408-5", "2708-6"], show: o => o.valueQuantity.value + " % " + o2Text(o) },
   { label: "Temperature", codes: ["8310-5"], unit: "°F" },
-  { label: "Glucose", codes: ["41653-7", "2345-7"], unit: "mg/dL" }
+  { label: "Glucose", codes: ["41653-7", "2345-7"], unit: "mg/dL" },
+  { label: "Glasgow Coma Score", codes: ["9269-2"], unit: "" },
+  { label: "Cardiac rhythm", codes: ["67519-9"], show: o => codedText(o.valueCodeableConcept) + (o.component || []).map(c => " (" + codedText(c.valueCodeableConcept).toLowerCase() + ")").join("") },
+  { label: "Stroke scale", codes: ["67520-7"], show: o => codedText(o.valueCodeableConcept) + (o.component || []).map(c => ", " + codedText(c.valueCodeableConcept)).join("") }
 ];
-const VITAL_CODES = [...new Set(VITALS.flatMap(d => d.codes))].map(c => "http://loinc.org|" + c).join(",");
+const RESPONSE_CODE = "67540-5";
+function codedText(cc) { return (cc && (cc.text || ((cc.coding || [])[0] || {}).display)) || "—"; }
+function o2Text(o) {
+  const f = (o.component || []).find(c => (c.code.coding || []).some(x => x.code === "3151-8"));
+  if (!f || !f.valueQuantity) return "";
+  return f.valueQuantity.value === 0 ? "on room air" : "on " + f.valueQuantity.value + " L/min oxygen";
+}
+const VITAL_CODES = [...new Set(VITALS.flatMap(d => d.codes).concat(RESPONSE_CODE))].map(c => "http://loinc.org|" + c).join(",");
 const findVital = (obs, def) => obs.find(x => (x.code.coding || []).some(c => def.codes.includes(c.code)));
 function vitalFor(obs, def) {
   const o = findVital(obs, def);
   if (!o) return "—";
   if (def.show) return def.show(o);
-  return o.valueQuantity ? o.valueQuantity.value + " " + def.unit : "—";
+  return o.valueQuantity ? (o.valueQuantity.value + " " + def.unit).trim() : "—";
 }
 
 async function compareCodes(emsCode, hospCode) {
@@ -574,7 +591,6 @@ const COMPARE = {
   "not-subsumed": ["bad", "Different: the hospital found a different condition than the EMS field impression."],
   "unknown": ["warn", "Could not check the codes with the terminology server. Compare the two diagnoses above."]
 };
-const CONF_SYS = "http://terminology.hl7.org/CodeSystem/v3-Confidentiality";
 
 function crewHtml(members) {
   if (!members.length) return '<p class="muted">No crew recorded.</p>';
@@ -617,6 +633,9 @@ async function showCase(p, tag) {
     ]);
     const obs = (obsB.entry || []).map(e => e.resource);
     const emsObs = emsEnc ? obs.filter(o => refIs(o.encounter, "Encounter", emsEnc.id)) : [];
+    const emsTimes = [...new Set(emsObs.map(o => o.effectiveDateTime))].sort((a, b) => new Date(a) - new Date(b));
+    const ems1 = emsObs.filter(o => o.effectiveDateTime === emsTimes[0]);
+    const ems2 = emsTimes.length > 1 ? emsObs.filter(o => o.effectiveDateTime === emsTimes[emsTimes.length - 1]) : [];
     const hospObs = hospEnc ? obs.filter(o => refIs(o.encounter, "Encounter", hospEnc.id)) : [];
 
     const [agency, hospital] = await Promise.all([
@@ -629,23 +648,27 @@ async function showCase(p, tag) {
       return { part, prac, role };
     }));
 
-    const restrictedCount = hospEnc ? await client.request({
-      url: "Condition?encounter=" + hospEnc.id + "&_security=" + encodeURIComponent(CONF_SYS + "|R") + "&_summary=count",
-      headers: { "Cache-Control": "no-cache" } }).then(b => b.total || 0).catch(() => 0) : 0;
     const tagId = tagValue(p, TRIAGE_SYS);
     const repl = (p.link || []).find(l => l.type === "replaced-by");
     const identified = tagId && repl ? await readRef("Patient", repl.other) : null;
     const tagOk = tagId && emsEnc && hospEnc && tagValue(emsEnc, TRIAGE_SYS) === tagId && tagValue(hospEnc, TRIAGE_SYS) === tagId;
     const outcome = await compareCodes(emsDx && code0(emsDx.code).code, hospDx && code0(hospDx.code).code);
 
-    const [algB, medB] = emsEnc ? await Promise.all([
+    const [algB, medB, pxB] = emsEnc ? await Promise.all([
       client.request({ url: "AllergyIntolerance?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }),
-      client.request({ url: "MedicationRequest?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } })
-    ]) : [{}, {}];
+      client.request({ url: "MedicationRequest?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }),
+      client.request({ url: "Procedure?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }).catch(() => ({}))
+    ]) : [{}, {}, {}];
     const onTransport = (b, type) => (b.entry || []).map(e => e.resource).filter(r => r && r.resourceType === type && refIs(r.encounter, "Encounter", emsEnc.id));
     const emsAlg = emsEnc ? onTransport(algB, "AllergyIntolerance") : [];
-    const emsMed = emsEnc ? onTransport(medB, "MedicationRequest") : [];
+    const emsMedAll = emsEnc ? onTransport(medB, "MedicationRequest") : [];
+    const emsMed = emsMedAll.filter(m => m.intent !== "order");
+    const emsGiven = emsMedAll.filter(m => m.intent === "order").sort((a, b) => new Date(a.authoredOn) - new Date(b.authoredOn));
+    const emsPx = emsEnc ? onTransport(pxB, "Procedure").sort((a, b) => new Date(a.performedDateTime) - new Date(b.performedDateTime)) : [];
+    const responses = emsObs.filter(o => (o.code.coding || []).some(c => c.code === RESPONSE_CODE));
+    const responseFor = m => responses.find(o => (o.focus || []).some(f => refIs(f, "MedicationRequest", m.id)));
 
+    currentCase.ctx = { p, emsEnc, emsDx, emsAlg, emsMed, emsGiven, emsPx, members, agency };
     const linked = hospEnc && emsDx && (hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id));
     const ver = c => code0(c && c.verificationStatus).code || "";
 
@@ -687,7 +710,6 @@ async function showCase(p, tag) {
             <dt>Discharged</dt><dd>${esc(hospEnc ? when(hospEnc.period && hospEnc.period.end) : "—")}</dd>
             <dt>Outcome</dt><dd>${esc(hospEnc && hospEnc.hospitalization ? ccText(hospEnc.hospitalization.dischargeDisposition) : "—")}</dd>
           </dl>
-          ${restrictedCount ? `<div class="restricted"><b>Restricted diagnosis.</b> The hospital marked an additional diagnosis as restricted. It is not shown here.</div>` : ""}
           <h4>Receiving hospital</h4>
           ${orgHtml(hospital, hospEnc && hospEnc.serviceProvider && hospEnc.serviceProvider.display)}
         </div>
@@ -709,10 +731,30 @@ async function showCase(p, tag) {
       <div class="panel" style="margin-top:1rem">
         <h3>Vital signs</h3>
         <table>
-          <thead><tr><th>Vital</th><th>EMS (on scene)</th><th>Hospital (arrival)</th><th class="codeinfo">US Core 6.1.0 profile</th></tr></thead>
-          <tbody>${VITALS.map(d => `<tr><td>${d.label}</td><td>${esc(vitalFor(emsObs, d))}</td><td>${esc(vitalFor(hospObs, d))}</td><td class="codeinfo">${profileTag(findVital(emsObs, d) || findVital(hospObs, d))}</td></tr>`).join("")}</tbody>
+          <thead><tr><th>Vital</th><th>EMS (on scene)</th><th>EMS (before handover)</th><th>Hospital (arrival)</th><th class="codeinfo">US Core 6.1.0 profile</th></tr></thead>
+          <tbody>${VITALS.map(d => `<tr><td>${d.label}</td><td>${esc(vitalFor(ems1, d))}</td><td>${esc(vitalFor(ems2, d))}</td><td>${esc(vitalFor(hospObs, d))}</td><td class="codeinfo">${profileTag(findVital(emsObs, d) || findVital(hospObs, d))}</td></tr>`).join("")}</tbody>
         </table>
-      </div>`;
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <h3>EMS interventions</h3>
+        <div>${readTag("MedicationRequest")}${readTag("Procedure")}${readTag("Observation")}</div>
+        <h4>Medications given</h4>
+        ${emsGiven.length ? `<ul>${emsGiven.map(m => givenItem(m, responseFor(m))).join("")}</ul>` : '<p class="muted">No medication was given by EMS on this transport.</p>'}
+        <h4>Procedures</h4>
+        ${emsPx.length ? `<ul>${emsPx.map(pxItem).join("")}</ul>` : '<p class="muted">No procedure was recorded by EMS on this transport.</p>'}
+      </div>
+      ${emsEnc ? `<div class="panel handoff" style="margin-top:1rem">
+        <h3>Handoff to the receiving hospital</h3>
+        <p class="muted">Shares this transport as a SMART Health Link holding an International Patient Summary (IPS 2.0.1). The receiving nurse needs the passcode, which you say out loud.</p>
+        <div class="ptform"><label for="hoexp">Link lasts</label>
+          <select id="hoexp"><option value="10">10 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select>
+          <button id="hobtn" type="button">Share handoff</button></div>
+        <div id="hostatus" role="status" class="muted"></div>
+        <div id="hopass"></div>
+        <div id="hoqr" class="hoqr"></div>
+        <button id="hosave" type="button" class="secondary" hidden>Save QR image</button>
+      </div>` : ""}`;
+    if ($("hobtn")) $("hobtn").addEventListener("click", shareHandoff);
     if (tagId && window.qrcode) {
       const q = qrcode(0, "M"); q.addData(scanLink(tagId)); q.make();
       document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
@@ -728,6 +770,19 @@ function algItem(a) {
   const react = rx ? ccText((rx.manifestation || [])[0]) + (rx.severity ? ", " + rx.severity : "") : "";
   return `<li><b>${esc(ccText(a.code))}</b>${react ? " · " + esc(react) : ""}${vs ? ` <span class="pill">${esc(vs)}</span>` : ""}
     <span class="codeinfo">${c.system && c.system.includes("snomed") ? "SNOMED" : "RxNorm"} ${esc(c.code || "")}</span> ${profileTag(a)}</li>`;
+}
+function givenItem(m, r) {
+  const c = code0(m.medicationCodeableConcept);
+  const dose = ((m.dosageInstruction || [])[0] || {}).text || "";
+  const by = (m.requester && m.requester.display) || "";
+  return `<li><b>${esc(ccText(m.medicationCodeableConcept))}</b> · ${esc(when(m.authoredOn))}${dose ? "<br>" + esc(dose) : ""}
+    ${by ? "<br>Protocol (standing order): " + esc(clean(by)) : ""}${r ? "<br>Response: " + esc(ccText(r.valueCodeableConcept)) : ""}
+    <span class="codeinfo">RxNorm ${esc(c.code || "")}</span> ${profileTag(m)}</li>`;
+}
+function pxItem(x) {
+  const c = code0(x.code);
+  return `<li><b>${esc(ccText(x.code))}</b> · ${esc(when(x.performedDateTime))}
+    <span class="codeinfo">SNOMED ${esc(c.code || "")}</span> ${profileTag(x)}</li>`;
 }
 function medItem(m) {
   const c = code0(m.medicationCodeableConcept);
@@ -807,12 +862,7 @@ async function fetchShl(payload, passcode) {
     const matches = sname && subj.birthDate
       ? patientRows.filter(r => !isAlias(r.p) && nameOf(r.p).trim().toLowerCase() === sname && r.p.birthDate === subj.birthDate)
       : [];
-    if (matches.length !== 1) {
-      ptMessage(matches.length
-        ? "This summary's name and birth date match more than one of your transports. Confirm who the patient is. The summary was not shown."
-        : "This summary's name and birth date do not match any of your transports. Confirm who the patient is. The summary was not shown.", true);
-      return;
-    }
+    if (matches.length !== 1) { showStandalone(ips, matches.length); return; }
     const row = matches[0];
     if (currentCase && currentCase.p && currentCase.p.id !== row.p.id) {
       const openName = nameOf(currentCase.p);
@@ -837,6 +887,242 @@ async function showMatched(row, ips) {
   $("ptpanel").hidden = false;
   $("ptpanel").scrollIntoView({ behavior: "smooth", block: "start" });
   ptMessage(nameOf(row.p) + ": patient QR code opened on the matching transport (name and birth date).");
+}
+
+const IPS = "http://hl7.org/fhir/uv/ips/StructureDefinition/";
+const LOINC_SYS = "http://loinc.org";
+const XHTML = "http://www.w3.org/1999/xhtml";
+const hEsc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ccTxt = cc => (cc && (cc.text || ((cc.coding || [])[0] || {}).display || ((cc.coding || [])[0] || {}).code)) || "";
+
+function newUuid() {
+  return crypto.randomUUID();
+}
+
+function refKey(ref) {
+  const m = String(ref || "").match(/([A-Za-z]+)\/([A-Za-z0-9\-.]{1,64})(\/_history\/[^/]+)?$/);
+  return m ? m[1] + "/" + m[2] : null;
+}
+
+function relink(obj, map) {
+  const bad = v => v && typeof v === "object" && !Array.isArray(v) && typeof v.reference === "string" && !map[refKey(v.reference)];
+  const holdsBad = v => bad(v) || (v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some(bad));
+  if (Array.isArray(obj)) return obj.filter(v => !holdsBad(v)).map(v => relink(v, map));
+  if (obj && typeof obj === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(obj)) {
+      if (k === "reference" && typeof v === "string") { out[k] = map[refKey(v)]; continue; }
+      if (holdsBad(v)) continue;
+      const w = relink(v, map);
+      if (Array.isArray(w) && !w.length && Array.isArray(v) && v.length) continue;
+      out[k] = w;
+    }
+    return out;
+  }
+  return obj;
+}
+
+function cleanCopy(r) {
+  const c = JSON.parse(JSON.stringify(r));
+  delete c.id;
+  if (c.meta) {
+    delete c.meta.versionId; delete c.meta.lastUpdated; delete c.meta.source;
+    if (!Object.keys(c.meta).length) delete c.meta;
+  }
+  if (c.resourceType === "Patient" && !c.birthDate && !c._birthDate) {
+    c._birthDate = { extension: [{ url: "http://hl7.org/fhir/StructureDefinition/data-absent-reason", valueCode: "unknown" }] };
+  }
+  return c;
+}
+
+function sectionText(lines) {
+  return { status: "generated", div: `<div xmlns="${XHTML}">${lines.length ? "<ul>" + lines.map(l => "<li>" + hEsc(l) + "</li>").join("") + "</ul>" : "<p>No information available.</p>"}</div>` };
+}
+
+function obsLine(o) {
+  const v = o.valueQuantity ? o.valueQuantity.value + " " + (o.valueQuantity.unit || "")
+    : o.valueCodeableConcept ? ccTxt(o.valueCodeableConcept)
+    : o.valueInteger != null ? String(o.valueInteger)
+    : (o.component || []).map(c => ccTxt(c.code) + " " + (c.valueQuantity ? c.valueQuantity.value + " " + (c.valueQuantity.unit || "") : ccTxt(c.valueCodeableConcept))).join(", ");
+  return ccTxt(o.code) + ": " + String(v).trim() + (o.effectiveDateTime ? " (" + o.effectiveDateTime + ")" : "");
+}
+
+function buildHandoff(input) {
+  const now = input.now || new Date().toISOString();
+  const groups = {
+    patient: [input.patient], encounter: [input.encounter], agency: input.agency ? [input.agency] : [],
+    crew: input.practitioners || [], problems: input.impression ? [input.impression] : [],
+    allergies: input.allergies || [], meds: (input.homeMeds || []).concat(input.given || []),
+    procedures: input.procedures || [], observations: input.observations || []
+  };
+  const all = Object.values(groups).flat().filter(Boolean);
+  const map = {};
+  const fullUrlOf = new Map();
+  for (const r of all) {
+    const u = "urn:uuid:" + newUuid();
+    map[r.resourceType + "/" + r.id] = u;
+    fullUrlOf.set(r, u);
+  }
+  const ref = r => ({ reference: fullUrlOf.get(r) });
+  const isVital = o => (o.category || []).some(c => (c.coding || []).some(x => x.code === "vital-signs"));
+  const codeOf = o => ((o.code.coding || [])[0] || {}).code;
+  const SOCIAL = ["71802-3", "69757-3", "69491-9", "88658-0"];
+  const FUNCTIONAL = [];
+  const EMS = ["10164-2", "67482-0", "77157-6", "67550-4", "77153-5", "69462-0", "67493-7", "77941-3", "69749-0"];
+  const vitals = groups.observations.filter(isVital);
+  const social = groups.observations.filter(o => SOCIAL.includes(codeOf(o)));
+  const functional = groups.observations.filter(o => FUNCTIONAL.includes(codeOf(o)));
+  const emsObs = groups.observations.filter(o => EMS.includes(codeOf(o)));
+  const results = groups.observations.filter(o => !isVital(o) && ![...SOCIAL, ...FUNCTIONAL, ...EMS].includes(codeOf(o)));
+  const restricted = all.some(r => ((r.meta || {}).security || []).some(x => x.code === "R"));
+  const CONF = "http://terminology.hl7.org/CodeSystem/v3-Confidentiality";
+  const sensitivity = [];
+  for (const r of all) for (const x of ((r.meta || {}).security || [])) if (x.system !== CONF && !sensitivity.some(y => y.system === x.system && y.code === x.code)) sensitivity.push({ system: x.system, code: x.code, display: x.display });
+  const conf = restricted ? { system: CONF, code: "R", display: "restricted" } : { system: CONF, code: "N", display: "normal" };
+
+  const section = (title, code, display, items, lineOf, emptyCode) => {
+    const s = { title, code: { coding: [{ system: LOINC_SYS, code, display }] }, text: sectionText(items.map(lineOf)) };
+    if (items.length) s.entry = items.map(ref);
+    else if (emptyCode) s.emptyReason = { coding: [{ system: "http://terminology.hl7.org/CodeSystem/list-empty-reason", code: emptyCode }] };
+    return s;
+  };
+  const medLine = m => ccTxt(m.medicationCodeableConcept) + (((m.dosageInstruction || [])[0] || {}).text ? ": " + m.dosageInstruction[0].text : "") + (m.intent === "order" ? " (given by EMS)" : " (home medication)");
+  const sections = [
+    section("Problems", "11450-4", "Problem list - Reported", groups.problems, c => "EMS field impression: " + ccTxt(c.code), "unavailable"),
+    section("Allergies and Intolerances", "48765-2", "Allergies and adverse reactions Document", groups.allergies, a => ccTxt(a.code) + (a.verificationStatus ? " (" + ccTxt(a.verificationStatus) + ")" : ""), "unavailable"),
+    section("Medication Summary", "10160-0", "History of Medication use Narrative", groups.meds, medLine, "unavailable"),
+    section("History of Procedures", "47519-4", "History of Procedures Document", groups.procedures, p => ccTxt(p.code) + (p.performedDateTime ? " (" + p.performedDateTime + ")" : ""), null),
+    section("Vital Signs", "8716-3", "Vital signs note", vitals, obsLine, null),
+    section("Results", "30954-2", "Relevant diagnostic tests/laboratory data note", results, obsLine, null),
+    section("Social History", "29762-2", "Social history note", social, obsLine, null),
+    section("EMS Transport", "10164-2", "History of Present illness Narrative", emsObs, obsLine, null)
+  ].filter(s => s.entry || s.emptyReason);
+  const ems = sections.find(s => s.title === "EMS Transport");
+  if (ems && input.encounter.priority && input.encounter.priority.text) {
+    ems.text.div = ems.text.div.replace("<ul>", "<ul><li>" + hEsc("Call priority: " + input.encounter.priority.text) + "</li>");
+  }
+
+  const patientName = ((input.patient.name || [])[0] || {});
+  const comp = {
+    resourceType: "Composition",
+    meta: { profile: [IPS + "Composition-uv-ips"] },
+    text: { status: "generated", div: `<div xmlns="${XHTML}"><p>EMS handoff International Patient Summary for ${hEsc([(patientName.given || []).join(" "), patientName.family].filter(Boolean).join(" "))}, made at transfer of care.</p></div>` },
+    status: "final",
+    confidentiality: conf.code,
+    type: { coding: [{ system: LOINC_SYS, code: "60591-5", display: "Patient summary Document" }] },
+    subject: ref(input.patient),
+    encounter: ref(input.encounter),
+    date: now,
+    author: [input.lead ? ref(input.lead) : null, input.agency ? ref(input.agency) : null].filter(Boolean),
+    title: "EMS Handoff Patient Summary",
+    section: sections
+  };
+  if (input.agency) comp.custodian = ref(input.agency);
+
+  const entries = [{ fullUrl: "urn:uuid:" + newUuid(), resource: comp }]
+    .concat(all.map(r => ({ fullUrl: fullUrlOf.get(r), resource: relink(cleanCopy(r), map) })));
+  return {
+    resourceType: "Bundle",
+    meta: { profile: [IPS + "Bundle-uv-ips"], security: [conf].concat(sensitivity) },
+    identifier: { system: "urn:ietf:rfc:3986", value: "urn:uuid:" + newUuid() },
+    type: "document",
+    timestamp: now,
+    entry: entries
+  };
+}
+
+
+const SHL_HOST = "https://api.vaxx.link/api/shl";
+const SHL_VIEWER = "https://viewer.tcpdev.org/shlink.html#";
+const VALIDATOR = "https://validator.fhir.org/validate";
+const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+let handoffQr = null;
+
+async function shareHandoff() {
+  const c = currentCase && currentCase.ctx;
+  if (!c) return;
+  const say = (text, bad) => { $("hostatus").className = bad ? "bad" : "muted"; $("hostatus").textContent = text; };
+  $("hobtn").disabled = true; $("hoqr").innerHTML = ""; $("hopass").innerHTML = ""; $("hosave").hidden = true; handoffQr = null;
+  try {
+    say("Reading this transport's records…");
+    const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
+    const observations = (ob.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Observation");
+    const lead = c.members.find(m => code0((m.part.type || [])[0]).code === "PPRF");
+    const bundle = buildHandoff({
+      patient: c.p, encounter: c.emsEnc, agency: c.agency,
+      practitioners: c.members.map(m => m.prac).filter(Boolean), lead: lead && lead.prac,
+      impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, procedures: c.emsPx, observations
+    });
+    say("Checking the handoff with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute…");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 240000);
+    let vj;
+    try {
+      const vr = await fetch(VALIDATOR, {
+        method: "POST", signal: ctrl.signal,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ cliContext: { sv: "4.0.1", igs: ["hl7.fhir.uv.ips#2.0.1", "hl7.fhir.us.core#6.1.0"] },
+          filesToValidate: [{ fileName: "ems-handoff.json", fileContent: JSON.stringify(bundle), fileType: "json" }] })
+      });
+      if (!vr.ok) throw new Error("the validator answered HTTP " + vr.status);
+      vj = await vr.json();
+    } finally { clearTimeout(timer); }
+    const issues = (vj.outcomes || []).flatMap(o => o.issues || []);
+    const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
+    const warnings = issues.filter(i => i.level === "WARNING");
+    if (errors.length) {
+      say("Handoff not shared: the HL7 FHIR Validator found " + errors.length + " error(s). " + errors.slice(0, 3).map(i => (i.location || "") + ": " + i.message).join(" | "), true);
+      return;
+    }
+    say("Encrypting the handoff on this device…");
+    const jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
+    const key = crypto.getRandomValues(new Uint8Array(32));
+    const jwe = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(bundle)))
+      .setProtectedHeader({ alg: "dir", enc: "A256GCM", cty: "application/fhir+json" })
+      .encrypt(key);
+    const passcode = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+    const exp = Math.floor(Date.now() / 1000) + Number($("hoexp").value) * 60;
+    say("Creating the SMART Health Link…");
+    const created = await fetch(SHL_HOST, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ passcode, exp }) });
+    if (!created.ok) throw new Error("the SMART Health Links server answered HTTP " + created.status);
+    const shl = await created.json();
+    const url = SHL_HOST + "/" + shl.id;
+    if (url.length > 128) throw new Error("the link address is longer than 128 characters");
+    const up = await fetch(url + "/file", { method: "POST", headers: { "content-type": "application/fhir+json", authorization: "Bearer " + shl.managementToken }, body: jwe });
+    if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
+    const payload = { url, key: b64url(key), exp, flag: "P", label: "EMS handoff" };
+    const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
+    const q = qrcode(0, "M"); q.addData(link); q.make();
+    $("hoqr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+    handoffQr = q;
+    $("hosave").hidden = false;
+    $("hopass").innerHTML = 'Passcode: <span class="hopass">' + esc(passcode) + "</span>";
+    const label = (bundle.meta.security || []).map(x => x.code).join(", ");
+    say("Handoff ready. Tell the receiving nurse the passcode out loud. The link expires " + when(exp * 1000) + ". Labeled " + label + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).");
+  } catch (e) {
+    say("Handoff not shared: " + (e.name === "AbortError" ? "the validator timed out" : e.message) + ".", true);
+  } finally {
+    if ($("hobtn")) $("hobtn").disabled = false;
+  }
+}
+document.addEventListener("click", e => {
+  if (e.target && e.target.id === "hosave" && handoffQr && currentCase) {
+    const a = document.createElement("a");
+    a.href = handoffQr.createDataURL(8, 32);
+    a.download = "handoff-" + currentCase.tag + ".gif";
+    a.click();
+  }
+});
+
+function showStandalone(ips, count) {
+  currentCase = null;
+  document.querySelectorAll("#list button.active").forEach(b => b.classList.remove("active"));
+  $("detail").innerHTML = `<div class="panel ptqr"><h3>Patient's own SMART Health Link</h3>
+    <p class="muted">${count ? "This name and birth date match more than one of your transports." : "None of your transports has this patient yet."} Confirm the patient's name and birth date with the patient.</p>
+    <div id="ptsummary"></div></div>`;
+  showIps(ips);
+  $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  ptMessage("Patient's summary opened on its own. Confirm who the patient is.");
 }
 
 function showIps(bundle) {

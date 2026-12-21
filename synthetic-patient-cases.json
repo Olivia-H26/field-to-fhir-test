@@ -12,7 +12,7 @@
       "chief": "Chest discomfort and diaphoresis",
       "emsDx": "Suspected myocardial infarction (STEMI pattern on 12-lead ECG)",
       "emsAssessment": "Central chest pressure, nausea and diaphoresis; alert and oriented. 12-lead ECG: ST elevation in anterior leads.",
-      "emsTreatment": "Cardiac monitoring, aspirin per demonstration protocol, IV access, prompt transport.",
+      "emsTreatment": "Cardiac monitoring and 12 lead ECG (STEMI anterior ischemia, manual interpretation), aspirin 324 mg chewed per protocol, peripheral IV access, prompt transport.",
       "emsDisposition": "Transported emergently to receiving emergency department.",
       "hospitalDx": "ST elevation myocardial infarction (STEMI) involving the left anterior descending coronary artery",
       "hospitalCourse": "Emergent cardiac catheterization: coronary angiography (low osmolar contrast) showed occlusion of the LAD due to atherosclerotic coronary artery disease; percutaneous coronary intervention with one drug-eluting stent to the LAD. Inpatient cardiology care.",
@@ -24,7 +24,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 1",
+        "whoCalledAndWhy": "Coworker called 911 for chest pressure for 30 minutes at work.",
+        "sceneFamilySafetyAndBaseline": "Found seated at her desk, pale and sweaty. Her coworker called her husband, who is going to the hospital. Baseline alert and oriented per coworker. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, STEMI alert at 07:58",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Lives with husband",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-02",
@@ -34,7 +49,7 @@
       "chief": "Shortness of breath and fever",
       "emsDx": "Suspected lower respiratory infection",
       "emsAssessment": "Fever, productive cough and tachypnea; SpO2 reduced on room air; focal crackles.",
-      "emsTreatment": "Oxygen titrated to demonstration target, monitoring, IV access, supportive care.",
+      "emsTreatment": "Oxygen 4 L/min by nasal cannula, peripheral IV access, monitoring and supportive care.",
       "emsDisposition": "Transported to emergency department for respiratory evaluation.",
       "hospitalDx": "Pneumonia due to Streptococcus pneumoniae, with hypoxemia",
       "hospitalCourse": "Chest imaging showed right lower lobe consolidation; sputum culture grew Streptococcus pneumoniae. Hypoxemia treated with supplemental oxygen; IV antibiotics.",
@@ -46,7 +61,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 2",
+        "whoCalledAndWhy": "Wife called 911 for trouble breathing and fever for 3 days.",
+        "sceneFamilySafetyAndBaseline": "Found sitting upright at home with a productive cough. Wife is following by car. Baseline alert and oriented per wife. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives with wife",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-03",
@@ -56,7 +86,7 @@
       "chief": "Sudden facial droop and unilateral weakness",
       "emsDx": "Suspected acute stroke",
       "emsAssessment": "New right facial droop, right arm weakness (drift) and slurred speech; last-known-well time documented. Blood glucose normal.",
-      "emsTreatment": "Stroke screen, glucose check, rapid notification and expedited transport.",
+      "emsTreatment": "Cincinnati prehospital stroke scale (positive), glucose check, cardiac monitoring (sinus rhythm), rapid notification and expedited transport.",
       "emsDisposition": "Transported under stroke-alert pathway.",
       "hospitalDx": "Acute ischemic stroke: cerebral infarction due to thrombosis of the left middle cerebral artery",
       "hospitalCourse": "CT/CTA showed left MCA thrombosis. NIH Stroke Scale total score 8. Right hemiparesis (right-hand dominant), aphasia and right facial weakness. IV alteplase given in this hospital's emergency department through a peripheral vein. Inpatient neurologic management.",
@@ -68,7 +98,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 1",
+        "whoCalledAndWhy": "Daughter called 911 for face drooping and arm weakness. Last known well 08:50.",
+        "sceneFamilySafetyAndBaseline": "Found in a kitchen chair. Daughter is following. Per daughter, normally alert, oriented and independent. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, stroke alert at 09:25",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Lives with daughter",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-04",
@@ -78,7 +123,7 @@
       "chief": "Fall with severe hip pain",
       "emsDx": "Suspected hip fracture",
       "emsAssessment": "Tripped on a rug while walking in the kitchen of his single-family home and fell from standing without striking anything; right hip pain, right leg shortened and externally rotated; distal circulation and sensation intact.",
-      "emsTreatment": "Careful movement, limb support and splinting for comfort, monitoring.",
+      "emsTreatment": "Careful movement, right lower extremity splinted to a long board, monitoring.",
       "emsDisposition": "Transported to emergency department.",
       "hospitalDx": "Displaced intertrochanteric fracture of the right femur, closed",
       "hospitalCourse": "Radiographs confirmed a displaced intertrochanteric fracture of the right femur. Closed reduction of the fracture, then percutaneous internal fixation with an intramedullary (cephalomedullary) nail.",
@@ -90,7 +135,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 3",
+        "whoCalledAndWhy": "Neighbor called 911 after finding him on the floor with hip pain. On the floor about an hour.",
+        "sceneFamilySafetyAndBaseline": "Found on the kitchen floor with the right leg shortened and rotated. Son notified and on the way. Baseline alert and oriented. Throw rugs are a fall hazard in the home.",
+        "lightsAndSirensToScene": "No",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives alone",
+        "mobilityAid": "Walker",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-05",
@@ -100,7 +160,7 @@
       "chief": "Confusion and altered mental status",
       "emsDx": "Symptomatic hypoglycemia",
       "emsAssessment": "Known type 1 diabetes on insulin. Confused and diaphoretic, unable to treat herself; fingerstick glucose 42 mg/dL. Severe (level 3) hypoglycemia; treated with IV dextrose.",
-      "emsTreatment": "Glucose treatment per demonstration protocol, repeat glucose and mental-status checks.",
+      "emsTreatment": "Peripheral IV access, dextrose 10% 25 g IV per protocol, repeat glucose and mental-status checks.",
       "emsDisposition": "Transported for evaluation and observation.",
       "hospitalDx": "Type 1 diabetes mellitus with hypoglycemia without coma; hypoglycemia level 3",
       "hospitalCourse": "Glucose stabilized; insulin regimen and meal timing reviewed; observed for recurrence.",
@@ -117,7 +177,22 @@
       "knownConditions": [
         "Type 1 diabetes mellitus"
       ],
-      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode"
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode",
+      "handoffSummary": {
+        "callPriority": "Priority 2",
+        "whoCalledAndWhy": "Roommate called 911 because she was confused and sweaty.",
+        "sceneFamilySafetyAndBaseline": "Found confused on the couch. Insulin pen and glucose meter on the counter. Roommate is coming to the hospital. Per roommate, normally alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Lower acuity",
+        "livingSituation": "Lives with a roommate",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-06",
@@ -127,7 +202,7 @@
       "chief": "Progressive right lower abdominal pain",
       "emsDx": "Suspected appendicitis",
       "emsAssessment": "Right lower quadrant abdominal pain and nausea; localized tenderness.",
-      "emsTreatment": "Monitoring, position of comfort and supportive care; no oral intake during transport.",
+      "emsTreatment": "Monitoring, position of comfort and supportive care; nothing by mouth during transport.",
       "emsDisposition": "Transported to emergency department for abdominal evaluation.",
       "hospitalDx": "Acute appendicitis with localized peritonitis, without perforation or gangrene",
       "hospitalCourse": "CT confirmed acute appendicitis with localized peritonitis; no perforation, no gangrene. Laparoscopic appendectomy.",
@@ -139,7 +214,22 @@
       ],
       "emsHomeMedicationsReported": [
         "Epinephrine auto-injector 0.3 mg"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 3",
+        "whoCalledAndWhy": "Patient called 911 for right lower belly pain since last night.",
+        "sceneFamilySafetyAndBaseline": "Found in his apartment guarding his abdomen. Mother notified and on the way. Baseline alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "No",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Lower acuity",
+        "acuityAtHandover": "Lower acuity",
+        "livingSituation": "Lives with roommates",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-07",
@@ -149,7 +239,7 @@
       "chief": "Wheezing and respiratory distress",
       "emsDx": "Acute asthma exacerbation",
       "emsAssessment": "Known asthma; wheezing and increased work of breathing (acute asthma exacerbation); severity not known in the field.",
-      "emsTreatment": "Bronchodilator therapy and oxygen as indicated under demonstration protocol; reassessment.",
+      "emsTreatment": "Albuterol 2.5 mg nebulized through a non rebreather mask with oxygen at 6 L/min per protocol; reassessment.",
       "emsDisposition": "Transported to emergency department.",
       "hospitalDx": "Moderate persistent asthma with acute exacerbation",
       "hospitalCourse": "Bronchodilators and systemic corticosteroids; monitored until respiratory status improved. Asthma classified as moderate persistent.",
@@ -166,7 +256,22 @@
       "knownConditions": [
         "Asthma"
       ],
-      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): passcode required, chosen by the patient"
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): passcode required, chosen by the patient",
+      "handoffSummary": {
+        "callPriority": "Priority 2",
+        "whoCalledAndWhy": "Partner called 911 for wheezing not relieved by her inhaler.",
+        "sceneFamilySafetyAndBaseline": "Found sitting forward using her neck muscles to breathe. Used her inhaler 4 times without relief. Partner is following. Baseline alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives with partner",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-08",
@@ -176,7 +281,7 @@
       "chief": "Motor vehicle collision with head impact",
       "emsDx": "Suspected concussion / mild traumatic brain injury",
       "emsAssessment": "Driver of a car in a collision with another car on a local residential street; head impact, headache and brief disorientation; no loss of consciousness; cervical-spine precautions.",
-      "emsTreatment": "Trauma assessment, appropriate precautions, serial neurologic checks and transport.",
+      "emsTreatment": "Trauma assessment, cervical collar for a positive spinal injury assessment (altered mental status), serial Glasgow Coma Scale checks (14, then 15) and transport.",
       "emsDisposition": "Transported to emergency department for trauma evaluation.",
       "hospitalDx": "Concussion without loss of consciousness",
       "hospitalCourse": "CT head: no acute intracranial injury. Serum ethanol 150 mg/dL; alcohol intoxication, uncomplicated. Observed.",
@@ -195,7 +300,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 2",
+        "whoCalledAndWhy": "Bystander called 911 for a two car crash in which the driver hit his head.",
+        "sceneFamilySafetyAndBaseline": "Restrained driver with moderate front end damage. Police on scene. Traffic hazard at the scene. Patient says he is normally fine. Family not yet reached.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives alone",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "Odor of alcohol on breath (restricted)",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-09",
@@ -205,7 +325,7 @@
       "chief": "Fever, weakness and confusion",
       "emsDx": "Suspected sepsis",
       "emsAssessment": "Fever, tachycardia, hypotension and altered mental status.",
-      "emsTreatment": "Sepsis alert, monitoring, IV access and fluid resuscitation per demonstration protocol.",
+      "emsTreatment": "Sepsis alert, cardiac monitoring (sinus tachycardia), peripheral IV access and normal saline 1000 mL IV bolus per protocol.",
       "emsDisposition": "Urgent transport with prearrival notification.",
       "hospitalDx": "Severe sepsis due to Escherichia coli urinary tract infection, with acute metabolic encephalopathy",
       "hospitalCourse": "Blood and urine cultures grew Escherichia coli; source urinary tract infection. Acute metabolic encephalopathy as sepsis-related organ dysfunction; no septic shock. IV antibiotics and fluids.",
@@ -217,7 +337,22 @@
       ],
       "emsHomeMedicationsReported": [
         "No known medications"
-      ]
+      ],
+      "handoffSummary": {
+        "callPriority": "Priority 1",
+        "whoCalledAndWhy": "Daughter called 911 for fever, weakness and confusion for 2 days.",
+        "sceneFamilySafetyAndBaseline": "Found in bed, hot to the touch. Per daughter, normally alert, oriented and walking with a walker. Daughter is following. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, sepsis alert at 22:05",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives with daughter",
+        "mobilityAid": "Walker",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-10",
@@ -227,7 +362,7 @@
       "chief": "Sudden slurred speech and right-sided weakness",
       "emsDx": "Suspected acute stroke",
       "emsAssessment": "Slurred speech and right-sided weakness; stroke scale positive. Blood glucose not obtained before transport.",
-      "emsTreatment": "Stroke alert, cardiac monitoring, IV access and rapid transport.",
+      "emsTreatment": "Stroke alert, Cincinnati prehospital stroke scale (positive), cardiac monitoring (sinus rhythm), peripheral IV access and rapid transport.",
       "emsDisposition": "Transported to emergency department as a stroke alert.",
       "hospitalDx": "Type 2 diabetes mellitus with hypoglycemia without coma (stroke mimic), due to glipizide taken as prescribed; hypoglycemia level 3",
       "hospitalCourse": "Serum glucose 41 mg/dL on arrival; deficits resolved fully after IV dextrose (level 3 hypoglycemia: altered status requiring assistance). Adverse effect of glipizide taken as prescribed. Long-term oral hypoglycemic use. Stroke alert cancelled.",
@@ -243,7 +378,22 @@
       "knownConditions": [
         "Type 2 diabetes mellitus"
       ],
-      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode"
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode",
+      "handoffSummary": {
+        "callPriority": "Priority 1",
+        "whoCalledAndWhy": "Husband called 911 for slurred speech and weakness that started at 02:15.",
+        "sceneFamilySafetyAndBaseline": "Found in bed. Husband is following. Per husband, normally alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, stroke alert at 02:35",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Lives with husband",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
     },
     {
       "id": "F2F-11",
@@ -253,7 +403,7 @@
       "chief": "Unresponsive after multi-vehicle crash (mass casualty incident); no identification",
       "emsDx": "Head injury, unresponsive",
       "emsAssessment": "Front-seat passenger in a multi-vehicle crash (car vs car) on an interstate highway; head injury; unresponsive at scene, Glasgow Coma Scale total 6 in the field. Triage tag MI-0107 applied. No identification found.",
-      "emsTreatment": "Spinal motion restriction, airway support, rapid transport to trauma center.",
+      "emsTreatment": "Spinal motion restriction on a long backboard, high flow oxygen 15 L/min by non rebreather mask, cardiac monitoring (sinus tachycardia), airway monitored with gag reflex present so no airway adjunct, rapid transport to trauma center.",
       "emsDisposition": "Transported to trauma center under triage tag MI-0107.",
       "hospitalDx": "Traumatic subdural hemorrhage with loss of consciousness of 6 to 24 hours, closed",
       "hospitalCourse": "CT showed left acute subdural hematoma; open craniotomy with evacuation of the subdural hematoma. Regained consciousness 14 hours after injury. Registered under alias Copper Heron by triage tag; identified by family on day 2 as Elena Marsh.",
@@ -272,7 +422,22 @@
         "gender": "female",
         "dob": "1990-04-03"
       },
-      "emsAllergiesAndMedications": "Not obtained: the patient is unresponsive and cannot be asked."
+      "emsAllergiesAndMedications": "Not obtained: the patient is unresponsive and cannot be asked.",
+      "handoffSummary": {
+        "callPriority": "Priority 1",
+        "whoCalledAndWhy": "Multiple 911 callers reported a multi vehicle crash.",
+        "sceneFamilySafetyAndBaseline": "Unresponsive with no ID. Triage tag MI-0107 placed. Extrication needed. Traffic hazard at the scene. Family and baseline unknown.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, trauma alert at 17:05",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Unknown",
+        "mobilityAid": "Unknown",
+        "homeOxygen": "Unknown",
+        "drugsOrAlcohol": "Unknown",
+        "bloodThinners": "Unknown"
+      }
     }
   ]
 }
