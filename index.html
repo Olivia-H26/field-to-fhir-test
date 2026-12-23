@@ -399,7 +399,7 @@ async function loadList() {
     const b = document.createElement("button");
     b.type = "button";
     b.innerHTML = loopAvatar(isAlias(x.p) ? "?" : initials(x.p)) + "<span>" + esc(nameOf(x.p)) + (isAlias(x.p) ? '<span class="alias">alias</span>' : "") + "</span>";
-    b.addEventListener("click", () => openRow(row));
+    b.addEventListener("click", () => { scanMessage(""); openRow(row); });
     $("list").appendChild(b);
     const row = { ...x, button: b };
     return row;
