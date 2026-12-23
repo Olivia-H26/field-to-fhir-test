@@ -13,16 +13,16 @@
           "profile": [
             "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
           ],
-          "tag": [
+          "security": [
             {
-              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-              "code": "synthetic",
-              "display": "Synthetic demonstration data"
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
             }
           ]
         },
         "identifier": {
-          "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+          "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
           "value": "F2F-05-IPS"
         },
         "type": "document",
@@ -35,17 +35,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Riley Parker (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Riley Parker (synthetic) - status: final</div>"
               },
               "status": "final",
               "type": {
@@ -146,17 +146,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Riley Parker (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Riley Parker (synthetic) - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -192,11 +192,27 @@
                       "valueString": "Not Hispanic or Latino"
                     }
                   ]
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+                  "valueCode": "248152002"
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-genderIdentity",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "446141000124107",
+                        "display": "Identifies as female gender"
+                      }
+                    ]
+                  }
                 }
               ],
               "identifier": [
                 {
-                  "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+                  "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
                   "value": "F2F-05"
                 }
               ],
@@ -254,17 +270,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Type 1 diabetes mellitus (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Type 1 diabetes mellitus (synthetic) - clinicalStatus: Active</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -314,17 +330,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (synthetic) - clinicalStatus: Active, verificationStatus: Confirmed</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -372,17 +388,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationRequest-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Insulin glargine pen: 35 units subcutaneously once daily in the morning (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Insulin glargine pen: 35 units subcutaneously once daily in the morning (synthetic) - status: active, intent: plan</div>"
               },
               "status": "active",
               "intent": "plan",
@@ -471,17 +487,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationRequest-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Humalog KwikPen (insulin lispro): Subcutaneously with meals by KwikPen per the patient's prescribed correction scale: 0 units for blood glucose 70 to 150 mg/dL, then 2 units for every 50 mg/dL above 150 mg/dL. The KwikPen delivers a maximum of 60 units per injection. (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Humalog KwikPen (insulin lispro): Subcutaneously with meals by KwikPen per the patient's prescribed correction scale: 0 units for blood glucose 70 to 150 mg/dL, then 2 units for every 50 mg/dL above 150 mg/dL. The KwikPen delivers a maximum of 60 units per injection. (synthetic) - status: active, intent: plan</div>"
               },
               "status": "active",
               "intent": "plan",
@@ -590,16 +606,16 @@
           "profile": [
             "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
           ],
-          "tag": [
+          "security": [
             {
-              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-              "code": "synthetic",
-              "display": "Synthetic demonstration data"
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
             }
           ]
         },
         "identifier": {
-          "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+          "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
           "value": "F2F-07-IPS"
         },
         "type": "document",
@@ -612,17 +628,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Taylor Morgan (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Taylor Morgan (synthetic) - status: final</div>"
               },
               "status": "final",
               "type": {
@@ -723,17 +739,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Taylor Morgan (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Taylor Morgan (synthetic) - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -773,7 +789,7 @@
               ],
               "identifier": [
                 {
-                  "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+                  "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
                   "value": "F2F-07"
                 }
               ],
@@ -831,17 +847,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Asthma (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Asthma (synthetic) - clinicalStatus: Active</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -891,17 +907,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Peanut (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - Peanut (synthetic) - clinicalStatus: Active, verificationStatus: Confirmed</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -970,17 +986,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationRequest-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Albuterol inhaler: 2 puffs by inhalation every 4 to 6 hours as needed for wheezing (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Albuterol inhaler: 2 puffs by inhalation every 4 to 6 hours as needed for wheezing (synthetic) - status: active, intent: plan</div>"
               },
               "status": "active",
               "intent": "plan",
@@ -1052,7 +1068,7 @@
                         "value": 2,
                         "unit": "puff",
                         "system": "http://unitsofmeasure.org",
-                        "code": "{puff}"
+                        "code": "1"
                       }
                     }
                   ]
@@ -1068,17 +1084,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationRequest-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Epinephrine auto-injector 0.3 mg: 0.3 mg intramuscular injection as needed for anaphylaxis (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Epinephrine auto-injector 0.3 mg: 0.3 mg intramuscular injection as needed for anaphylaxis (synthetic) - status: active, intent: plan</div>"
               },
               "status": "active",
               "intent": "plan",
@@ -1152,16 +1168,16 @@
           "profile": [
             "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
           ],
-          "tag": [
+          "security": [
             {
-              "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-              "code": "synthetic",
-              "display": "Synthetic demonstration data"
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+              "code": "HTEST",
+              "display": "test health data"
             }
           ]
         },
         "identifier": {
-          "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+          "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
           "value": "F2F-10-IPS"
         },
         "type": "document",
@@ -1174,17 +1190,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Quinn Harris (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Quinn Harris (synthetic) - status: final</div>"
               },
               "status": "final",
               "type": {
@@ -1282,17 +1298,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Quinn Harris (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Quinn Harris (synthetic) - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -1328,11 +1344,27 @@
                       "valueString": "Not Hispanic or Latino"
                     }
                   ]
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+                  "valueCode": "248152002"
+                },
+                {
+                  "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-genderIdentity",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "446141000124107",
+                        "display": "Identifies as female gender"
+                      }
+                    ]
+                  }
                 }
               ],
               "identifier": [
                 {
-                  "system": "https://olivia-h26.github.io/field-to-fhir/identifiers/case",
+                  "system": "https://olivia-h26.github.io/field-to-fhir-test/identifiers/case",
                   "value": "F2F-10"
                 }
               ],
@@ -1390,17 +1422,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Type 2 diabetes mellitus (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition - Type 2 diabetes mellitus (synthetic) - clinicalStatus: Active</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -1450,17 +1482,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">AllergyIntolerance - No known allergies (synthetic) - clinicalStatus: Active, verificationStatus: Confirmed</div>"
               },
               "clinicalStatus": {
                 "coding": [
@@ -1508,17 +1540,17 @@
                 "profile": [
                   "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationRequest-uv-ips|2.0.1"
                 ],
-                "tag": [
+                "security": [
                   {
-                    "system": "https://olivia-h26.github.io/field-to-fhir/demo",
-                    "code": "synthetic",
-                    "display": "Synthetic demonstration data"
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+                    "code": "HTEST",
+                    "display": "test health data"
                   }
                 ]
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Glipizide 5 mg tablet: 5 mg by mouth once daily before breakfast (synthetic)</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">MedicationRequest - Glipizide 5 mg tablet: 5 mg by mouth once daily before breakfast (synthetic) - status: active, intent: plan</div>"
               },
               "status": "active",
               "intent": "plan",
