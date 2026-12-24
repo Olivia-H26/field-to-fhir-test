@@ -74,8 +74,13 @@ function parseLink() {
   return p;
 }
 
+function tagBox(value) {
+  if (!value || !window.qrcode) return value ? `<div class="muted">Triage tag <b>${esc(value)}</b></div>` : "";
+  const q = qrcode(0, "M"); q.addData(value); q.make();
+  return `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(value)}</b><br>Scan to store the tag number on the hospital visit.</div></div>`;
+}
 function askPasscode(payload, note) {
-  $("pass").innerHTML = `<div class="form"><label for="pc"><b>Enter the passcode from the EMS provider.</b></label>
+  $("pass").innerHTML = `<div class="form"><label for="pc"><b>This EMS handoff is a SMART Health Link. Enter the passcode from the EMS provider giving the handoff.</b></label>
     <input id="pc" type="password" autocomplete="off" inputmode="numeric" maxlength="40"><button id="pcgo" type="button">Open</button></div>`;
   say(note || "", !!note);
   const go = () => { const v = $("pc").value; if (v) openLink(payload, v); };
@@ -224,11 +229,7 @@ function show(bundle, payload) {
   const ids = (pt.identifier || []).filter(i => i.value).map(i => { const tail = String(i.system || "").split("/").filter(Boolean).pop(); return i.value + (tail && !/[.:]/.test(tail) ? " (" + tail.replace(/-/g, " ") + ")" : ""); });
   const compText = narrativeHtml(comp.text);
   const tag = (pt.identifier || []).find(i => i.value && /\/triage-tag$/.test(String(i.system || "")));
-  let tagQr = "";
-  if (tag && window.qrcode) {
-    const q = qrcode(0, "M"); q.addData(tag.value); q.make();
-    tagQr = `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(tag.value)}</b><br>Scan to store the tag number on the hospital visit.</div></div>`;
-  }
+  const tagQr = tagBox(tag ? tag.value : "");
   $("out").innerHTML = `
     <h2>${esc(nameOf(pt) || "Unknown patient")}${ptName.use === "temp" ? ' <span class="label t">temporary alias name</span>' : ""}</h2>
     <div class="muted">${esc(born(pt.birthDate))}${pt.gender ? " · gender: " + esc(pt.gender) : ""}</div>
