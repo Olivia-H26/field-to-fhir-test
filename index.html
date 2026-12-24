@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #fcfcfb; }
   header { background: #0f3d63; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
   .brand { display: flex; align-items: center; gap: .7rem; }
@@ -132,16 +132,16 @@
   .doorback { margin: 1rem 0 .6rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: .4rem .8rem; font: 600 .9rem system-ui, sans-serif; color: #0f3d63; cursor: pointer; }
   body.door-none .doorback { display: none; }
   .fieldtools { display: grid; gap: 1.2rem; width: min(520px, 100%); margin: 1.2rem auto 0; }
-  .ftool { background: #fff; border: 3px solid #c2410c; border-radius: 12px; padding: 1.4rem 1rem; cursor: pointer; font: 700 1.3rem system-ui, sans-serif; color: #c2410c; text-align: center; }
-  .ftool:hover { background: #fff7ed; }
+  .ftool { background: #fff7ed; border: 0; border-radius: 12px; padding: 1.4rem 1rem; cursor: pointer; font: 700 1.3rem system-ui, sans-serif; color: #c2410c; text-align: center; }
+  .ftool:hover { background: #ffedd5; }
   .doorback { padding: .5rem .95rem; font-weight: 800; font-size: 1.05rem; }
-  .fieldbox { width: fit-content; max-width: 100%; margin: .4rem auto 1rem; border: 4px solid #c2410c; border-radius: 18px; padding: 1.2rem 2rem 1.6rem; background: #fff; }
+  .fieldbox { width: fit-content; max-width: 100%; margin: .4rem auto 1rem; border: 1px solid #e5e7eb; border-top: 6px solid #c2410c; border-radius: 12px; padding: 1.2rem 2rem 1.6rem; background: #fff; }
   .fieldtitle { margin: 0; text-align: center; font: 800 3.2rem system-ui, sans-serif; color: #c2410c; line-height: 1.1; }
   body:not(.door-field) .fieldbox { display: none; }
-  .fhirbox { width: fit-content; max-width: 100%; margin: .4rem auto 1rem; border: 4px solid #1d4ed8; border-radius: 18px; padding: 1.2rem 2rem 1.6rem; background: #fff; }
+  .fhirbox { width: fit-content; max-width: 100%; margin: .4rem auto 1rem; border: 1px solid #e5e7eb; border-top: 6px solid #1d4ed8; border-radius: 12px; padding: 1.2rem 2rem 1.6rem; background: #fff; }
   .fhirbox .fieldtitle { color: #1d4ed8; }
-  .fhirbox .ftool { border-color: #1d4ed8; color: #1d4ed8; }
-  .fhirbox .ftool:hover { background: #eff6ff; }
+  .fhirbox .ftool { background: #eff6ff; color: #1d4ed8; }
+  .fhirbox .ftool:hover { background: #dbeafe; }
   body:not(.door-fhir) .fhirbox, body.door-fhir:is(.hv-loop, .hv-sum) .fhirbox { display: none; }
   body.door-fhir:not(.hv-loop) #hospitals, body.door-fhir:not(.hv-loop) main { display: none; }
   body:not(.door-fhir) #fhirsum, body.door-fhir:not(.hv-sum) #fhirsum { display: none; }
@@ -153,10 +153,9 @@
   .hsum ul { margin: 0; padding-left: 1.2rem; }
   .doors .door { flex-direction: column; gap: calc(var(--cw) * .012); }
   .doors .door .cue { font: 700 max(.68rem, calc(var(--cw) * .017)) system-ui, sans-serif; border: 2px solid currentColor; border-radius: 999px; padding: .25em .9em; line-height: 1.15; text-align: center; }
-  .doors .door:hover { transform: translateY(-2px); }
   body.door-field #doorframe { border-color: transparent; padding: 0; }
   .doorback .bf { color: #c2410c; } .doorback .bh { color: #1d4ed8; }
-  .ftool:hover { background: #fff7ed; }
+  .ftool:hover { background: #ffedd5; }
   body:not(.door-field) #fieldtools, body:not(.door-field) #fieldout, body:not(.door-field) #scanmsg, body:not(.door-field) #qrpass { display: none; }
   body.door-field main { grid-template-columns: 1fr; }
   body.door-field main > .panel:first-child { display: none; }
@@ -177,7 +176,6 @@
   body.door-field:is(.fv-scan, .fv-tag, .fv-link) #doorback { display: none; }
   #doorframe { border: 4px solid transparent; border-radius: 18px; padding: .2rem 1rem 1rem; margin-top: .6rem; }
   body.door-fhir #doorframe { border-color: transparent; padding: 0; }
-  body.door-fhir.hv-loop #doorframe { border-color: #1d4ed8; padding: .2rem 1rem 1rem; }
   #doorhint { display: block; text-align: center; margin-top: .3rem; }
   body.door-none #doorframe { display: none; }
   body.door-field .fhir-only, body.door-field #hospitals, body.door-field #list, body.door-field #filter, body.door-field main > .panel:first-child > h3 { display: none; }
@@ -205,10 +203,11 @@
     .doors { --cw: 94vw; }
     body.door-none .doors { margin-top: 2rem; }
     .doorback { font-size: .95rem; padding: .4rem .75rem; }
-    .fieldtitle { font-size: 2.2rem; }
-    .fieldbox { padding: 1rem 1rem 1.2rem; }
-    .ftool { font-size: 1.05rem; padding: 1rem .8rem; }
-    .fhirbox { padding: 1rem 1rem 1.2rem; }
+    .fieldtitle { font-size: 1.6rem; }
+    .fieldbox, .fhirbox { width: 100%; margin-top: .2rem; }
+    .fieldtools { gap: .6rem; margin-top: .8rem; }
+    .ftool { font-size: .95rem; padding: .8rem .6rem; }
+    .fieldbox, .fhirbox { padding: .9rem .9rem 1rem; }
     main { grid-template-columns: 1fr; }
     main > *, .cols > * { min-width: 0; }
     #detail table { display: block; overflow-x: auto; }
