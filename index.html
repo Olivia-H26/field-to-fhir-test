@@ -1049,7 +1049,9 @@ async function showCase(p, tag) {
     $("detail").innerHTML = `
       <div class="panel ptsel handoff">
         <h2>${esc(nameOf(p))}${isAlias(p) ? '<span class="alias">temporary alias</span>' : ""}</h2>
-        <div class="muted">${p.birthDate ? "Born " + esc(born(p.birthDate)) : "Birth date unknown"} · gender: ${esc(p.gender || "")} · Case ${esc(tag)}</div>
+        <div class="muted">${esc(demoText(p))} · Case ${esc(tag)}</div>
+        ${ptPhones(p).length ? `<div class="muted">Phone: ${esc(ptPhones(p).join("; "))}</div>` : ""}
+        ${(p.address || []).length ? `<div class="muted">Address: ${esc(p.address.map(ptAddress).join("; "))}</div>` : ""}
         <div>${fhirTag}${profileTag(p)}${readTag("Patient")}</div>
         ${tagId ? `<div class="tagbox"><div class="qr" id="qr"></div><div>
           <b>Arrived unidentified.</b> Triage tag <b>${esc(tagId)}</b> was placed at the scene.<br>
