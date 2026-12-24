@@ -286,7 +286,9 @@ if (!qs.has("code") && !qs.has("state") && !sessionStorage.getItem("SMART_KEY"))
 }
 
 let pendingTag = sessionStorage.getItem("F2F_SCAN_TAG");
+let pendingEnc = sessionStorage.getItem("F2F_SCAN_ENC");
 sessionStorage.removeItem("F2F_SCAN_TAG");
+sessionStorage.removeItem("F2F_SCAN_ENC");
 
 $("signout").addEventListener("click", () => {
   sessionStorage.clear();
@@ -470,7 +472,7 @@ async function loadList() {
   if (!found.length) {
     $("list").innerHTML = '<p class="muted">No transports found for you.</p>';
     applyHospitalScope();
-    if (pendingTag) { const t = pendingTag; pendingTag = null; setDoor("field"); setFview("scan"); lookupTag(t); }
+    if (pendingTag) { const t = pendingTag, en = pendingEnc; pendingTag = null; pendingEnc = null; setDoor("field"); setFview("scan"); lookupTag(t, en); }
     return;
   }
   $("list").innerHTML = "";
@@ -485,13 +487,17 @@ async function loadList() {
   });
   applyHospitalScope();
   setHospital(hospitalFilter);
-  if (pendingTag) { const t = pendingTag; pendingTag = null; setDoor("field"); setFview("scan"); lookupTag(t); }
+  if (pendingTag) { const t = pendingTag, en = pendingEnc; pendingTag = null; pendingEnc = null; setDoor("field"); setFview("scan"); lookupTag(t, en); }
   else if (door === "fhir") openRow(patientRows.find(r => !r.button.hidden));
   else if (door === "field") showFieldStart();
 }
 
 const TAG_RE = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
-const scanLink = tag => new URL("launch.html?tag=" + encodeURIComponent(tag), location.href).href;
+const ENC_RE = /^[A-Za-z0-9.-]{1,64}$/;
+const scanLink = (tag, enc) => new URL("launch.html?tag=" + encodeURIComponent(tag) + (enc && ENC_RE.test(enc) ? "&enc=" + encodeURIComponent(enc) : ""), location.href).href;
+function encFromScan(text) {
+  try { const v = new URL(String(text || "").trim()).searchParams.get("enc"); return v && ENC_RE.test(v) ? v : null; } catch (e) { return null; }
+}
 function tagFromScan(text) {
   let t = String(text || "").trim();
   try { const u = new URL(t); if (u.searchParams.get("tag")) t = u.searchParams.get("tag"); } catch (e) {  }
@@ -502,8 +508,9 @@ function scanMessage(text, ok) {
   const m = $("scanmsg");
   m.hidden = !text; m.textContent = text || ""; m.className = ok ? "ok" : "bad";
 }
-async function lookupTag(raw) {
+async function lookupTag(raw, encArg) {
   const tag = tagFromScan(raw);
+  const encId = encArg && ENC_RE.test(encArg) ? encArg : encFromScan(raw);
   if (!tag) { scanMessage("That is not a triage tag number."); return; }
   if (!isAgencyEmt) { scanMessage("Triage tags open only for EMS providers of this agency."); return; }
   const madePid = Object.keys(madeTags).find(k => madeTags[k] === tag);
@@ -527,6 +534,24 @@ async function lookupTag(raw) {
   } catch (e) { scanMessage("Could not look up triage tag " + tag + ": " + e.message); return; }
   const mine = encs.find(enc => /^F2F-\d{2}-EMS$/.test(tagOf(enc).value || "") &&
     (enc.participant || []).some(pt => refIs(pt.individual, "Practitioner", me.id)));
+  if (!mine && encId) {
+    let enc = null;
+    try { enc = await client.request({ url: "Encounter/" + encodeURIComponent(encId), headers: { "Cache-Control": "no-cache" } }); } catch (e) {  }
+    const ok = enc && enc.resourceType === "Encounter" && live(enc) && /^F2F-\d{2}-EMS$/.test(tagOf(enc).value || "") &&
+      (enc.participant || []).some(pt => refIs(pt.individual, "Practitioner", me.id));
+    const row = ok && patientRows.find(r => r.tag === tagOf(enc).value.replace(/-EMS$/, ""));
+    if (row) {
+      if (!tagValue(row.p, TRIAGE_SYS)) {
+        madeTags[row.p.id] = tag;
+        try { sessionStorage.setItem("f2f-made-tags", JSON.stringify(madeTags)); } catch (e) {  }
+      }
+      scanMessage("Triage tag " + tag + ": opened.", true);
+      if (row.button.hidden) setHospital(null);
+      await openRow(row);
+      $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  }
   if (!mine) { scanMessage("Triage tag " + tag + " is not on any of your transports."); return; }
   const caseTag = tagOf(mine).value.replace(/-EMS$/, "");
   const row = patientRows.find(r => r.tag === caseTag);
@@ -628,7 +653,8 @@ const fieldWatch = new MutationObserver(fieldEmpty);
 ["fieldout", "scanmsg", "qrpass", "detail"].forEach(id => fieldWatch.observe($(id), { childList: true, subtree: true, attributes: true }));
 function tagCard(value, p, made) {
   let qr = "";
-  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(scanLink(value)); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true }); }
+  const encId = made && currentCase && currentCase.ctx && currentCase.ctx.emsEnc ? currentCase.ctx.emsEnc.id : null;
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(scanLink(value, encId)); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true }); }
   $("fieldout").innerHTML = `<div class="panel" style="margin-top:1rem"><div class="tagbox" style="margin-top:0"><div class="qr">${qr}</div><div><div class="tagnew">${esc(value)}</div>
     <p><b>${esc(nameOf(p))}</b>${isAlias(p) ? '<span class="alias">temporary alias</span>' : ""}</p>
     <p>Print this tag and place it on the patient. It goes in the handoff link for the hospital to scan.</p>

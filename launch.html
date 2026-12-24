@@ -116,9 +116,12 @@
 
     (function keepScannedTag() {
       const tag = (new URLSearchParams(window.location.search).get("tag") || "").trim().toUpperCase();
+      const enc = (new URLSearchParams(window.location.search).get("enc") || "").trim();
       sessionStorage.removeItem("F2F_SCAN_TAG");
+      sessionStorage.removeItem("F2F_SCAN_ENC");
       if (!/^[A-Z0-9][A-Z0-9-]{0,31}$/.test(tag)) return;
       sessionStorage.setItem("F2F_SCAN_TAG", tag);
+      if (/^[A-Za-z0-9.-]{1,64}$/.test(enc)) sessionStorage.setItem("F2F_SCAN_ENC", enc);
       const note = document.createElement("p");
       note.textContent = "Sign in to open triage tag " + tag + ".";
       document.getElementById("signin").before(note);
