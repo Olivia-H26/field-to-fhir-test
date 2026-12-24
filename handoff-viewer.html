@@ -60,6 +60,22 @@ const born = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { mo
 const ccText = cc => (cc && (cc.text || ((cc.coding || [])[0] || {}).display || ((cc.coding || [])[0] || {}).code)) || "";
 const codeOf = cc => (((cc && cc.coding) || []).find(c => c.system === LOINC) || {}).code;
 const nameOf = p => { const n = (p && p.name || [])[0] || {}; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
+const SEX = { "248152002": "Female", "248153007": "Male" };
+const extOf = (r, name) => ((r && r.extension) || []).find(e => String(e.url).endsWith("/" + name));
+const ombText = e => { if (!e) return ""; const t = (e.extension || []).find(x => x.url === "text"); return t && t.valueString ? t.valueString : (e.extension || []).filter(x => x.valueCoding).map(x => x.valueCoding.display || x.valueCoding.code).join(", "); };
+function demoText(pt) {
+  const sex = extOf(pt, "us-core-sex"), gi = extOf(pt, "us-core-genderIdentity");
+  const absent = (((pt._birthDate || {}).extension || []).find(x => /data-absent-reason$/.test(x.url)) || {}).valueCode;
+  return [
+    pt.birthDate ? "Born " + born(pt.birthDate) : "Birth date " + (absent || "unknown"),
+    pt.gender ? "gender: " + pt.gender : "",
+    sex ? "sex: " + (SEX[sex.valueCode] || sex.valueCode) : "",
+    gi ? "gender identity: " + ccText(gi.valueCodeableConcept) : "",
+    ombText(extOf(pt, "us-core-race")) ? "race: " + ombText(extOf(pt, "us-core-race")) : "",
+    ombText(extOf(pt, "us-core-ethnicity")) ? "ethnicity: " + ombText(extOf(pt, "us-core-ethnicity")) : "",
+    (pt.communication || []).length ? "language: " + pt.communication.map(c => ccText(c.language)).join(", ") : ""
+  ].filter(Boolean).join(" · ");
+}
 const say = (text, bad) => { $("status").className = bad ? "bad" : "muted"; $("status").textContent = text; };
 
 function parseLink() {
@@ -232,7 +248,7 @@ function show(bundle, payload) {
   const tagQr = tagBox(tag ? tag.value : "");
   $("out").innerHTML = `
     <h2>${esc(nameOf(pt) || "Unknown patient")}${ptName.use === "temp" ? ' <span class="label t">temporary alias name</span>' : ""}</h2>
-    <div class="muted">${esc(born(pt.birthDate))}${pt.gender ? " · gender: " + esc(pt.gender) : ""}</div>
+    <div class="muted">${esc(demoText(pt))}</div>
     ${ids.length ? `<div class="muted">Identifier: ${ids.map(esc).join("; ")}</div>` : ""}
     ${tagQr}
     ${phones(pt).length ? `<div class="muted">Phone: ${phones(pt).map(esc).join("; ")}</div>` : ""}

@@ -721,6 +721,24 @@ function showSummaryPick() {
     picks.appendChild(b);
   });
 }
+const SEX = { "248152002": "Female", "248153007": "Male" };
+const extOf = (r, name) => ((r && r.extension) || []).find(e => String(e.url).endsWith("/" + name));
+const ombText = e => { if (!e) return ""; const t = (e.extension || []).find(x => x.url === "text"); return t && t.valueString ? t.valueString : (e.extension || []).filter(x => x.valueCoding).map(x => x.valueCoding.display || x.valueCoding.code).join(", "); };
+function demoText(pt) {
+  const sex = extOf(pt, "us-core-sex"), gi = extOf(pt, "us-core-genderIdentity");
+  const absent = (((pt._birthDate || {}).extension || []).find(x => /data-absent-reason$/.test(x.url)) || {}).valueCode;
+  return [
+    pt.birthDate ? "Born " + born(pt.birthDate) : "Birth date " + (absent || "unknown"),
+    pt.gender ? "gender: " + pt.gender : "",
+    sex ? "sex: " + (SEX[sex.valueCode] || sex.valueCode) : "",
+    gi ? "gender identity: " + ccTxt(gi.valueCodeableConcept) : "",
+    ombText(extOf(pt, "us-core-race")) ? "race: " + ombText(extOf(pt, "us-core-race")) : "",
+    ombText(extOf(pt, "us-core-ethnicity")) ? "ethnicity: " + ombText(extOf(pt, "us-core-ethnicity")) : "",
+    (pt.communication || []).length ? "language: " + pt.communication.map(c => ccTxt(c.language)).join(", ") : ""
+  ].filter(Boolean).join(" · ");
+}
+const ptPhones = pt => (pt.telecom || []).filter(t => t.value).map(t => t.value + (t.use ? " (" + t.use + ")" : ""));
+const ptAddress = a => [(a.line || []).join(", "), a.city, [a.state, a.postalCode].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
 async function renderSummary() {
   const out = $("hsumout");
   const started = currentCase;
@@ -741,7 +759,10 @@ async function renderSummary() {
     const comp = bundle.entry[0].resource;
     const want = ["10164-2", "67660-1", "67664-3", "67666-8", "67661-9", "67844-1", "29762-2", "46264-8"];
     const secs = want.map(code => (comp.section || []).find(s => ((s.code || {}).coding || []).some(x => x.code === code))).filter(Boolean);
-    out.innerHTML = `<div class="panel hsum"><h2>${esc(nameOf(c.p))}</h2><div class="muted">Case ${esc(started.tag)}</div>` +
+    const bpt = (bundle.entry.find(e => e.resource.resourceType === "Patient") || {}).resource || c.p;
+    out.innerHTML = `<div class="panel hsum"><h2>${esc(nameOf(c.p))}</h2><div class="muted">Case ${esc(started.tag)}</div><div class="muted">${esc(demoText(bpt))}</div>` +
+      (ptPhones(bpt).length ? `<div class="muted">Phone: ${esc(ptPhones(bpt).join("; "))}</div>` : "") +
+      ((bpt.address || []).length ? `<div class="muted">Address: ${esc(bpt.address.map(ptAddress).join("; "))}</div>` : "") +
       secs.map(s => `<h3>${esc(s.title)}</h3><div>${s.text && s.text.div ? s.text.div : ""}</div>`).join("") + "</div>";
   } catch (e) {
     out.innerHTML = '<div class="panel"><p class="muted">Could not load the handoff summary: ' + esc(e.message) + "</p></div>";
@@ -848,7 +869,7 @@ $("htloop").addEventListener("click", () => {
 });
 $("htsum").addEventListener("click", () => { setHview("sum"); showSummaryPick(); });
 setDoor("");
-$("scanclose").addEventListener("click", closeScanner);
+$("scanclose").addEventListener("click", () => { closeScanner(); if (fview === "scan") setFview(""); });
 $("scango").addEventListener("click", () => { const t = $("scaninput").value; closeScanner(); lookupTag(t); });
 $("scaninput").addEventListener("keydown", e => { if (e.key === "Enter") $("scango").click(); });
 
@@ -1343,12 +1364,13 @@ function recordedTime(v) {
   const h = Number(m[4]);
   return day + ", " + ((h % 12) || 12) + ":" + m[5] + " " + (h < 12 ? "AM" : "PM");
 }
-function obsLine(o) {
+function obsLine(o, label) {
   const own = obsVal(o);
-  const parts = (o.component || []).map(c => ccTxt(c.code) + " " + (obsVal(c) || "—"));
+  const roomAir = c => codeIn(c.code, LOINC_SYS).code === "3151-8" && c.valueQuantity && c.valueQuantity.value === 0 && !c.valueQuantity.comparator;
+  const parts = (o.component || []).map(c => ccTxt(c.code) + " " + (obsVal(c) || "—") + (roomAir(c) ? " (room air)" : ""));
   const v = own && parts.length ? own + ", " + parts.join(", ") : own || parts.join(", ");
   const notes = (o.note || []).map(n => n.text).filter(Boolean).join("; ");
-  return ccTxt(o.code) + ": " + String(v || "—").trim() + (notes ? " (" + notes + ")" : "") + (o.effectiveDateTime ? " (" + recordedTime(o.effectiveDateTime) + ")" : "");
+  return (label === "" ? "" : (label || ccTxt(o.code)) + ": ") + String(v || "—").trim() + (notes ? " (" + notes + ")" : "") + (o.effectiveDateTime ? " (" + recordedTime(o.effectiveDateTime) + ")" : "");
 }
 
 function buildHandoff(input) {
@@ -1370,6 +1392,7 @@ function buildHandoff(input) {
   const ref = r => ({ reference: fullUrlOf.get(r) });
   const isVital = o => (o.category || []).some(c => (c.coding || []).some(x => x.code === "vital-signs"));
   const codeOf = o => codeIn(o.code, LOINC_SYS).code;
+  const byTime = a => a.map((o, i) => [o, i]).sort((x, y) => { const p = x[0].effectiveDateTime || "", q = y[0].effectiveDateTime || ""; return p && q && p !== q ? (Date.parse(p) - Date.parse(q)) : x[1] - y[1]; }).map(x => x[0]);
   const SOCIAL = ["71802-3", "69757-3"];
   const DEVICE_OBS = ["69491-9", "88658-0"];
   const NARRATIVE = ["10164-2"];
@@ -1378,11 +1401,12 @@ function buildHandoff(input) {
   const DISPOSITION = ["67550-4", "77153-5", "77941-3", "69462-0"];
   const CURRENT_MEDS = ["69749-0"];
   const EMS = [...NARRATIVE, ...RESPONSE, ...SITUATION, ...DISPOSITION, ...CURRENT_MEDS];
-  const vitals = groups.observations.filter(isVital);
-  const social = groups.observations.filter(o => SOCIAL.includes(codeOf(o)));
+  const vitals = byTime(groups.observations.filter(isVital));
+  const social = byTime(groups.observations.filter(o => SOCIAL.includes(codeOf(o))));
   const deviceObs = groups.observations.filter(o => DEVICE_OBS.includes(codeOf(o)));
-  const obsIn = codes => groups.observations.filter(o => codes.includes(codeOf(o)));
-  const results = groups.observations.filter(o => !isVital(o) && ![...SOCIAL, ...DEVICE_OBS, ...EMS].includes(codeOf(o)));
+  const obsIn = codes => byTime(groups.observations.filter(o => codes.includes(codeOf(o))));
+  const focusLine = o => { const m = (o.focus || []).map(f => groups.meds.find(x => refIs(f, x.resourceType, x.id))).find(Boolean); return obsLine(o, m ? ccTxt(o.code) + " (" + ccTxt(m.medicationCodeableConcept) + ")" : undefined); };
+  const results = byTime(groups.observations.filter(o => !isVital(o) && ![...SOCIAL, ...DEVICE_OBS, ...EMS].includes(codeOf(o))));
   const DEVICE_OF = { "LA18362-6": { code: "1255320005", display: "Wheeled walker" } };
   const devices = [];
   const addDevice = (type, from) => {
@@ -1411,7 +1435,7 @@ function buildHandoff(input) {
   const conf = restricted ? { system: CONF, code: "R", display: "restricted" } : { system: CONF, code: "N", display: "normal" };
 
   const section = (title, code, display, items, lineOf, emptyCode) => {
-    const s = { title, code: { coding: [{ system: LOINC_SYS, code, display }] }, text: sectionText(items.map(lineOf)) };
+    const s = { title, code: { coding: [{ system: LOINC_SYS, code, display }] }, text: sectionText(items.map(x => lineOf(x))) };
     if (items.length) s.entry = items.map(ref);
     else if (emptyCode) s.emptyReason = { coding: [{ system: "http://terminology.hl7.org/CodeSystem/list-empty-reason", code: emptyCode }] };
     return s;
@@ -1419,17 +1443,17 @@ function buildHandoff(input) {
   const givenBy = m => { const p = groups.crew.find(x => refIs(m.performer, "Practitioner", x.id)); return p ? nameOf(p) : (m.performer && m.performer.display ? clean(m.performer.display) : "EMS"); };
   const medLine = m => ccTxt(m.medicationCodeableConcept) + (((m.dosageInstruction || [])[0] || {}).text ? ": " + m.dosageInstruction[0].text : "") + (m.intent === "order" ? " (given by " + givenBy(m) + (m.authoredOn ? " " + recordedTime(m.authoredOn) : "") + ")" : " (home medication)") + (reportedText(m) ? " (" + reportedText(m) + ")" : "");
   const sections = [
-    section("Problems", "11450-4", "Problem list - Reported", groups.problems, c => "EMS field impression: " + ccTxt(c.code), "unavailable"),
+    section("Problems", "11450-4", "Problem list - Reported", groups.problems, c => /EMS field impression/i.test(ccTxt(c.code)) ? ccTxt(c.code) : "EMS field impression: " + ccTxt(c.code), "unavailable"),
     section("Allergies and Intolerances", "48765-2", "Allergies and adverse reactions Document", groups.allergies, a => ccTxt(a.code) + (a.verificationStatus ? " (" + ccTxt(a.verificationStatus) + ")" : ""), "unavailable"),
     section("Medication Summary", "10160-0", "History of Medication use Narrative", groups.meds, medLine, "unavailable"),
     section("History of Procedures", "47519-4", "History of Procedures Document", groups.procedures, p => ccTxt(p.code) + (p.performedDateTime ? " (" + recordedTime(p.performedDateTime) + ")" : ""), null),
     deviceUses.length ? Object.assign(section("Medical Devices", "46264-8", "History of medical device use", [], () => "", null), { text: sectionText(deviceLines), entry: deviceUses.map(e => ({ reference: e.fullUrl })) })
-      : unknownDeviceObs.length ? Object.assign(section("Medical Devices", "46264-8", "History of medical device use", [], () => "", "unavailable"), { text: sectionText(unknownDeviceObs.map(obsLine)) })
+      : unknownDeviceObs.length ? Object.assign(section("Medical Devices", "46264-8", "History of medical device use", [], () => "", "unavailable"), { text: sectionText(unknownDeviceObs.map(o => obsLine(o))) })
       : {},
     section("Vital Signs", "8716-3", "Vital signs note", vitals, obsLine, null),
-    section("Results", "30954-2", "Relevant diagnostic tests/laboratory data note", results, obsLine, null),
+    section("Results", "30954-2", "Relevant diagnostic tests/laboratory data note", results, focusLine, null),
     section("Social History", "29762-2", "Social history note", social, obsLine, null),
-    section("History of Present Illness", "10164-2", "History of Present illness Narrative", obsIn(NARRATIVE), obsLine, null),
+    section("History of Present Illness", "10164-2", "History of Present illness Narrative", obsIn(NARRATIVE), o => obsLine(o, ""), null),
     section("EMS Response", "67664-3", "EMS response Narrative NEMSIS", obsIn(RESPONSE), obsLine, null),
     section("EMS Situation", "67666-8", "EMS situation Narrative NEMSIS", obsIn(SITUATION), obsLine, null),
     section("EMS Disposition", "67661-9", "EMS disposition Narrative NEMSIS", obsIn(DISPOSITION), obsLine, null),
